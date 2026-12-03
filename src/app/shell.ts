@@ -99,6 +99,9 @@ export function paint(inner: string): void {
       <a href="https://github.com/gunnaringe/whenever" rel="noopener">${icon('code')}${esc(t('sourceCode'))}</a>
       <a href="https://apphub.casa">${icon('grid')}apphub.casa</a>
     </footer>`;
+  // Drawn while a save is still going (a refresh after a 409, say): its
+  // buttons stay off until setBusy(false), else a click would do nothing.
+  if (app.busy) setBusy(true);
 }
 
 export const field = (name: string, label: string, control: string, hint = '') =>
