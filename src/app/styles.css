@@ -999,8 +999,7 @@ button.cal-day { cursor: pointer; touch-action: manipulation; -webkit-touch-call
   --accent-soft: rgb(216 181 109 / .18);
   --heat0: rgb(255 236 205 / .07);
   --shadow: 0 1px 0 rgb(255 236 205 / .05) inset, 0 20px 40px -24px rgb(0 0 0 / .7);
-  --occ-fall: url(/decor/snow.svg);
-  --occ-fall-o: .75;
+  --occ-fall: none;
   --occ-ground: url(/decor/snowbank.svg);
   --occ-ground-h: 26px;
   --occ-left: url(/decor/tree.svg);
@@ -1065,6 +1064,21 @@ button.cal-day { cursor: pointer; touch-action: manipulation; -webkit-touch-call
 :root[data-decor="on"][data-occasion="christmas"] .bar::after { background-size: calc(var(--occ-strip-h) * 5) 100%; }
 @keyframes occ-twinkle { from { opacity: .25; } to { opacity: 1; } }
 :root[data-decor="on"][data-occasion="christmas"] .occ-right { transform: scaleX(-1); }
+/* Falling snow, as on the clock: spinning six-armed crystals drawn on a
+   canvas (decor.ts) over the page, and snow lying on the cards' tops. */
+.occ-snow { display: none; }
+:root[data-decor="on"][data-occasion="christmas"] .occ-snow { display: block; position: fixed; inset: 0; width: 100%; height: 100%; z-index: 3; pointer-events: none; }
+:root[data-decor="on"][data-occasion="christmas"] .card { position: relative; }
+:root[data-decor="on"][data-occasion="christmas"] .card::after {
+  content: "";
+  position: absolute;
+  inset: -1px -1px auto;
+  height: 11px;
+  border-radius: var(--radius) var(--radius) 0 0;
+  background: url(/decor/snow-edge.svg) 0 0 / 110px 100% repeat-x;
+  opacity: .9;
+  pointer-events: none;
+}
 
 /* New Year: midnight over a city (on phones the fireworks glow through the
    glass cards), gold for what stands out (metallic on the
@@ -1122,7 +1136,7 @@ button.cal-day { cursor: pointer; touch-action: manipulation; -webkit-touch-call
   inset: 0;
   opacity: 0;
   background: var(--fw-a) center / contain no-repeat;
-  animation: occ-fw-out var(--fw-p, 9s) cubic-bezier(.15, .75, .3, 1) var(--fw-d, 0s) infinite both;
+  animation: occ-fw-out var(--fw-p, 9s) linear var(--fw-d, 0s) infinite both;
 }
 /* The inner ring, with the flash at the middle. */
 :root[data-decor="on"][data-occasion="newyear"] .occ-fly::after {
@@ -1140,21 +1154,16 @@ button.cal-day { cursor: pointer; touch-action: manipulation; -webkit-touch-call
   :root[data-decor="on"][data-occasion="newyear"] .f3 { left: 22%; top: 64%; --fw: 150px; }
 }
 @keyframes occ-fw-out {
-  0% { opacity: 0; transform: scale(.06); }
-  2% { opacity: 1; }
-  12% { transform: scale(.94); }
-  20% { opacity: .95; transform: translateY(4%) scale(1); }
-  23% { opacity: .4; }
-  25% { opacity: .9; }
-  28% { opacity: .3; }
-  32%, 100% { opacity: 0; transform: translateY(12%) scale(1.04); }
+  0% { opacity: 0; transform: scale(.08); animation-timing-function: cubic-bezier(.12, .7, .25, 1); }
+  3% { opacity: 1; }
+  18% { opacity: 1; transform: translateY(2%) scale(.98); animation-timing-function: cubic-bezier(.4, 0, .7, .6); }
+  38%, 100% { opacity: 0; transform: translateY(11%) scale(1.04); }
 }
 @keyframes occ-fw-in {
-  0% { opacity: 0; transform: scale(.1); }
-  2% { opacity: 1; }
-  9% { transform: scale(1); }
-  14% { opacity: .9; }
-  20%, 100% { opacity: 0; transform: translateY(8%) scale(1.06); }
+  0% { opacity: 0; transform: scale(.1); animation-timing-function: cubic-bezier(.12, .7, .25, 1); }
+  3% { opacity: 1; }
+  13% { opacity: .95; transform: translateY(1%) scale(1); animation-timing-function: cubic-bezier(.4, 0, .7, .6); }
+  28%, 100% { opacity: 0; transform: translateY(8%) scale(1.05); }
 }
 
 /* Easter: blossoms, grass, eggs and a chick, a twig with feathers, bunny
@@ -1262,26 +1271,10 @@ button.cal-day { cursor: pointer; touch-action: manipulation; -webkit-touch-call
   0% { opacity: .7; } 8% { opacity: .95; } 12% { opacity: .6; } 30% { opacity: .9; }
   46% { opacity: .72; } 60% { opacity: 1; } 75% { opacity: .62; } 88% { opacity: .9; } 100% { opacity: .7; }
 }
-/* Bats: a body flying across, its wings (::before, ::after) flapping. */
-:root[data-decor="on"][data-occasion="halloween"] :is(.f1, .f2) { display: block; left: -80px; width: 4.2em; height: 2em; background: url(/decor/bat-body.svg) center 30% / 1em 1.2em no-repeat; animation: occ-bat 19s linear infinite; filter: drop-shadow(0 0 4px rgb(205 175 255 / .45)); }
-:root[data-decor="on"][data-occasion="halloween"] :is(.f1, .f2)::before,
-:root[data-decor="on"][data-occasion="halloween"] :is(.f1, .f2)::after {
-  content: "";
-  position: absolute;
-  top: .25em;
-  width: 1.9em;
-  height: 1.2em;
-  background: url(/decor/bat-wing.svg) center / contain no-repeat;
-  animation: occ-flap .26s ease-in-out infinite alternate;
-}
-:root[data-decor="on"][data-occasion="halloween"] :is(.f1, .f2)::before { right: calc(50% + .3em); transform-origin: 100% 30%; }
-:root[data-decor="on"][data-occasion="halloween"] :is(.f1, .f2)::after { left: calc(50% + .3em); transform-origin: 0 30%; animation-name: occ-flap-r; }
-@keyframes occ-flap { from { transform: scaleY(1); } to { transform: scaleY(-.45); } }
-@keyframes occ-flap-r { from { transform: scale(-1, 1); } to { transform: scale(-1, -.45); } }
-:root[data-decor="on"][data-occasion="halloween"] .f1 { top: 14%; font-size: 18px; }
-:root[data-decor="on"][data-occasion="halloween"] .f2 { top: 30%; font-size: 13px; animation-duration: 25s; animation-delay: -9s; }
-:root[data-decor="on"][data-occasion="halloween"] .f2::before,
-:root[data-decor="on"][data-occasion="halloween"] .f2::after { animation-duration: .21s; }
+/* Bats flying across, lit faintly so they show on the night sky. */
+:root[data-decor="on"][data-occasion="halloween"] :is(.f1, .f2) { display: block; left: -70px; width: 60px; height: 30px; background: url(/decor/bat.svg) center / contain no-repeat; filter: drop-shadow(0 0 4px rgb(205 175 255 / .45)); animation: occ-bat 19s linear infinite; }
+:root[data-decor="on"][data-occasion="halloween"] .f1 { top: 12%; }
+:root[data-decor="on"][data-occasion="halloween"] .f2 { top: 28%; width: 44px; height: 22px; animation-duration: 25s; animation-delay: -9s; }
 @keyframes occ-bat {
   0% { transform: translate(0, 0); }
   25% { transform: translate(30vw, 24px); }
@@ -1332,6 +1325,19 @@ button.cal-day { cursor: pointer; touch-action: manipulation; -webkit-touch-call
 
 /* Soft spring light behind the page (and its night version in the dark). */
 :root[data-decor="on"][data-occasion="easter"] { --wash-a: rgb(196 168 240 / .32); --wash-b: rgb(168 222 170 / .34); --wash-c: rgb(255 226 140 / .3); }
+/* The surprise: clicking the eggs (decor.ts puts .hop on .occ for a few
+   seconds) wobbles them and sends a bunny hopping across the grass. */
+:root[data-decor="on"][data-occasion="easter"] .occ.hop .occ-left { animation: occ-wobble .5s ease-in-out 3; transform-origin: 50% 100%; }
+@keyframes occ-wobble { 25% { transform: rotate(-6deg); } 75% { transform: rotate(6deg); } }
+:root[data-decor="on"][data-occasion="easter"] .occ.hop .f1 { display: block; left: -90px; bottom: calc(var(--occ-ground-h) * .3); width: 90px; height: 120px; animation: occ-run 5s linear both; }
+:root[data-decor="on"][data-occasion="easter"] .occ.hop .f1::before { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 80px; background: url(/decor/bunny.svg) center bottom / contain no-repeat; animation: occ-hop .5s ease-in-out infinite; }
+@keyframes occ-run { to { transform: translateX(calc(100vw + 180px)); } }
+@keyframes occ-hop {
+  0%, 100% { transform: translateY(0) scale(1.06, .92); }
+  15% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(-38px) rotate(-6deg); }
+  85% { transform: translateY(0) scale(1); }
+}
 :root[data-decor="on"][data-occasion="easter"][data-theme="dark"] { --wash-a: rgb(150 110 220 / .16); --wash-b: rgb(90 170 110 / .12); --wash-c: rgb(230 190 90 / .08); }
 :root[data-decor="on"][data-occasion="birthday"] { --wash-a: rgb(255 170 205 / .36); --wash-b: rgb(170 205 255 / .3); --wash-c: rgb(255 214 150 / .3); }
 :root[data-decor="on"][data-occasion="birthday"][data-theme="dark"] { --wash-a: rgb(230 90 150 / .16); --wash-b: rgb(90 130 230 / .12); --wash-c: rgb(230 170 90 / .08); }

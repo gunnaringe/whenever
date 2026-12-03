@@ -2145,6 +2145,7 @@ check(true, 'auto follows the device switching to dark');
   const html = await (await fetch(`${BASE}/e/${id}`)).text();
   check(/<html[^>]* data-occasion="christmas"/.test(html), 'the Worker puts data-occasion on <html> for the first paint');
   await shot(oc, '25-occasion-christmas', false);
+  check(await oc.evaluate(() => getComputedStyle(document.querySelector('.occ-snow')).display === 'block'), 'Christmas has the snow canvas');
   // Visitors see them too.
   const vis = await page();
   await vis.goto(`${BASE}/e/${id}`);
@@ -2190,6 +2191,10 @@ check(true, 'auto follows the device switching to dark');
   // Leaving for the home page in the app takes them away.
   await oc.goto(`${url}`);
   await oc.waitForFunction(() => document.documentElement.dataset.occasion === 'easter');
+  // The Easter eggs' surprise: a click on them (they never take the pointer) sends a bunny across.
+  const eggs = await oc.locator('.occ-left').boundingBox();
+  await oc.mouse.click(eggs.x + eggs.width / 2, eggs.y + eggs.height - 20);
+  check(await oc.evaluate(() => document.querySelector('.occ').classList.contains('hop') && getComputedStyle(document.querySelector('.occ .f1')).display === 'block'), 'a click on the Easter eggs sends the bunny');
   await oc.click('.brand');
   await oc.waitForURL(`${BASE}/`);
   check((await occ()) === ' on', 'the home page has no decorations');
