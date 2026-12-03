@@ -19,6 +19,8 @@ export interface EventPreview {
   description: string;
   mode: 'dates' | 'times';
   closed: boolean;
+  // The decorations (data-occasion on <html>), so they show on first paint.
+  occasion?: string;
 }
 
 export interface PageMeta {

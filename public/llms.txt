@@ -45,6 +45,10 @@ View {
     }
     decided?: string                the organiser's final pick (a key)
     holidays?: "no" | "se" | "dk" | "none"   which holidays the organiser's form marks
+    occasion?: "christmas" | "newyear" | "easter" | "halloween" | "birthday"
+                                    the poll page's decorations («Tema»), only the look;
+                                    left out when none. On PUT, leaving it out keeps it
+                                    and "none" removes it
     // times mode only:
     slot: 15 | 30 | 60              minutes per candidate time
     dayStart, dayEnd: number        minutes after midnight

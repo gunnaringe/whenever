@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 80">
+  <!-- Painted eggs in the grass: a bottom corner. -->
+  <ellipse cx="30" cy="48" rx="16" ry="21" fill="#f7d34a"/><path d="M15 44q15-7 30 0" stroke="#e58fb0" stroke-width="3.4" fill="none"/><path d="M16 54q14 6 28 0" stroke="#8c6be0" stroke-width="2.4" stroke-dasharray="3 3" fill="none"/>
+  <ellipse cx="62" cy="54" rx="14" ry="18" fill="#9fd3f0"/><circle cx="56" cy="48" r="2.2" fill="#fff"/><circle cx="66" cy="56" r="2.2" fill="#fff"/><circle cx="58" cy="62" r="2.2" fill="#fff"/><circle cx="68" cy="45" r="2" fill="#fff"/>
+  <ellipse cx="92" cy="50" rx="15" ry="20" fill="#f3a6c4"/><path d="M78 50l7-6 7 6 7-6 7 6" stroke="#fff" stroke-width="2.6" fill="none" stroke-linejoin="round"/>
+  <path d="M0 80V66l5-8 3 8 5-10 4 10 6-8 3 8 5-11 4 11 6-7 3 7 6-10 4 10 5-8 4 8 6-10 3 10 5-8 4 8 6-11 4 11 5-7 4 7 6-10 3 10 5-8 4 8 5-9 4 9V80Z" fill="#6cbf67"/>
+</svg>

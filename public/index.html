@@ -63,6 +63,9 @@
       <symbol id="i-trash" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M10 11v6M14 11v6M5 7l1 12a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2l1-12M9 7V4h6v3"/></symbol>
     </defs>
   </svg>
+  <!-- An event's decorations (data-occasion on <html>, see styles.css):
+       static, outside #app, so drawing the page again never restarts them. -->
+  <div class="occ" aria-hidden="true"><i class="occ-fall"></i><i class="occ-fall occ-far"></i><i class="occ-ground"></i><i class="occ-left"></i><i class="occ-right"></i><i class="occ-fly f1"></i><i class="occ-fly f2"></i><i class="occ-fly f3"></i></div>
   <!-- For programs and AI assistants, which read the page as text and don't
        run the app: the stylesheet hides it and the app replaces it. The
        Worker fills it in for the host and the event (src/worker/preview.ts),

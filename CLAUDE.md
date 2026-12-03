@@ -57,7 +57,7 @@ transforming (enums, namespaces, parameter properties) is off
   sockets (pure).
 - `public/`: static files copied as they are: `index.html`, `privacy.html`,
   `_headers`, `llms.txt` (the API guide for AI assistants, see below),
-  `robots.txt`, fonts, icons, the link-preview cards `og-nb.png` /
+  `robots.txt`, fonts, icons, `decor/` (the occasions' pictures), the link-preview cards `og-nb.png` /
   `og-en.png`, and the icon as pictures for apps that can't use the SVG
   (`apple-touch-icon.png`, `favicon.ico`; at the root, where link previews
   look for them). The pictures are drawn by `scripts/og-image.mjs`: run it
@@ -450,7 +450,34 @@ transforming (enums, namespaces, parameter properties) is off
   Switching only changes the attribute (no render), so a form keeps its
   contents. Hacker uses VT323 (self-hosted, OFL; only fetched there),
   square corners and scan lines; yes stays green and maybe amber, so they
-  never blur. New colours go in every theme block.
+  never blur. New colours go in every theme block. `applyTheme` also puts
+  `data-decor="on"` or `"off"` on `<html>` (off with hacker, or when this
+  device turned decorations off: `decor: 'off'` in the store, the switch
+  under the theme menu's choices, `toggleDecor`).
+- **Occasions (decorations):** an event's `occasion` (`OCCASIONS`:
+  christmas, newyear, easter, halloween, birthday), «Tema» in the form's
+  Settings card, set only by the admin (the participants' `PUT /details`
+  never touches it). `sanitizeEvent` keeps a known one and leaves the key
+  out otherwise, so events without one are stored as before. On the
+  admin's `PUT` a missing `occasion` keeps the stored one (apps and API
+  clients from before) and `"none"` clears it (`keepOccasion`). It goes on
+  `<html data-occasion>`: from `page()` for the first paint (with
+  `Poll.preview()`), then `showOccasion()` from the view in `render()`, and
+  from the draft in the form (a preview while picking); every other page
+  removes it. The CSS shows it only with `[data-decor="on"]`. The pictures
+  are static SVGs in `public/decor/` (external to the build, like fonts),
+  drawn by `.occ` in `index.html`, outside `#app` so drawing the page again
+  never restarts an animation: falling bits (a tile moved down by one tile),
+  the ground, two corner pictures, three things that fly; plus a strip under
+  the header (`.bar::after`) and a hat on the logo (`.brand::before`). Each
+  occasion only sets `--occ-*` variables and its accent, in a light and a
+  dark block. Rules: nothing takes the pointer (the calendars use
+  `elementFromPoint`), only transform and opacity move, reduced motion stops
+  everything, and `--yes`, `--maybe`, `--pick`, the heat and `--danger`
+  never change, so accents avoid their hues (orange, gold, green and blue
+  stay in the drawings). Christmas uses Mountains of Christmas (Apache-2.0,
+  `fonts/LICENSE-MountainsOfChristmas.txt`, from world-clock) for the brand
+  and `h1`.
 - **i18n:** nb is the source (its object defines `Key`); en is next to it
   in `i18n.ts`, and nn, sv, da and is are in `src/app/lang/`, each typed
   `Record<Key, Text>`, so a missing or extra key doesn't compile. All are
@@ -561,7 +588,8 @@ transforming (enums, namespaces, parameter properties) is off
   without moving anything), the long waiting list, the «Vis som besvart»
   row at 360 px in all six languages, holiday calendars, the
   events menu, finding events by an email code, the language menu and
-  nn/is dates, themes against a dark and a light device, link-preview tags,
+  nn/is dates, themes against a dark and a light device, occasions (the
+  form's preview, dragging with decorations on, the opt-out, keeping it on PUT), link-preview tags,
   the text for AI assistants and without JavaScript, the `llms.txt` flow,
   live updates: pushes, hidden answers and replaced links on raw sockets,
   the fallback without WebSockets, the new-version bar). The email-code

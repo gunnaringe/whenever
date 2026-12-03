@@ -23,6 +23,7 @@ interface State {
   events?: Record<string, Raw>;
   lang?: unknown;
   theme?: unknown;
+  decor?: unknown; // 'off': no event decorations on this device
   zone?: unknown;
 }
 
@@ -132,6 +133,13 @@ export function getTheme(): ThemeChoice {
 export function setTheme(theme: ThemeChoice): void {
   const s = read();
   s.theme = theme;
+  write(s);
+}
+
+export function setDecor(on: boolean): void {
+  const s = read();
+  if (on) delete s.decor;
+  else s.decor = 'off';
   write(s);
 }
 

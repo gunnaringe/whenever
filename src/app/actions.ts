@@ -8,7 +8,7 @@ import { api } from './api.ts';
 import * as store from './store.ts';
 import type { Stored } from './store.ts';
 import { $opt, esc, icon, toast, ask, menu, dialog } from './ui.ts';
-import { THEMES, isTheme, applyTheme } from './theme.ts';
+import { THEMES, isTheme, applyTheme, decorOn } from './theme.ts';
 import { icsFor, icsName } from './ics.ts';
 import { app, here, current, entryOf, errText } from './state.ts';
 import { eventPath, go, eventUrl, linkUrl } from './route.ts';
@@ -195,12 +195,23 @@ export async function meMore(): Promise<void> {
 // The dialog menu, for browsers without popovers.
 export async function pickTheme(): Promise<void> {
   const cur = store.getTheme();
-  setTheme(
-    await menu(
-      t('theme'),
-      THEMES.map((x) => ({ id: x, label: t(`theme.${x}`), hint: x === 'auto' ? t('theme.autoHint') : undefined, on: x === cur })),
-    ),
-  );
+  const on = decorOn();
+  const x = await menu(t('theme'), [
+    ...THEMES.map((x) => ({ id: x, label: t(`theme.${x}`), hint: x === 'auto' ? t('theme.autoHint') : undefined, on: x === cur })),
+    { id: 'decor', label: t('decorations'), hint: t('decorationsHint'), on },
+  ]);
+  if (x === 'decor') toggleDecor();
+  else setTheme(x);
+}
+
+// Events' decorations on this device: the attribute and the switch's mark
+// only, like setTheme.
+export function toggleDecor(): void {
+  store.setDecor(!decorOn());
+  applyTheme();
+  const m = $opt('#theme-menu');
+  if (m) m.innerHTML = themeItems();
+  $opt<HTMLElement>('#theme-menu .decor-item')?.focus();
 }
 
 // Only the attribute on <html> changes, and the menu's marks: no render, so

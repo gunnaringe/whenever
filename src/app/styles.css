@@ -905,3 +905,208 @@ button.cal-day { cursor: pointer; touch-action: manipulation; -webkit-touch-call
 [data-theme="hacker"] :is(.cal-day.res.hi, .tg-cell.heat.hi, .btn.primary, .cal-day.pick.on, .cal-day.ans.a1, .cal-day.ans.a2) { text-shadow: none; }
 [data-theme="hacker"] :is(input, textarea, select) { caret-color: var(--accent); }
 [data-theme="hacker"] .qr { box-shadow: 0 0 0 4px #fff; }
+
+/* --- Occasions: an event's decorations ------------------------------------------------
+   The organiser picks them (the event's `occasion`, «Tema» in the form); they
+   go on <html data-occasion> (from the Worker on first paint, then from the
+   view). They show on top of light and dark when theme.ts puts
+   data-decor="on" (not with hacker, not on a device that turned them off). Each occasion sets the
+   variables below; the layers are the static .occ in index.html (behind
+   #app: falling bits, ground, corner pictures, things that fly) and two
+   pseudo-elements in the header (a strip under it, a hat on the logo).
+   Only transform and opacity move; nothing takes the pointer (the calendars
+   find the day under it with elementFromPoint); yes, maybe, the pick and the
+   heat keep their colours, so accents use hues away from them. */
+
+@font-face {
+  font-family: "Mountains of Christmas";
+  font-weight: 700;
+  font-display: swap;
+  src: url(/fonts/mountains-of-christmas-bold-latin.woff2) format("woff2");
+}
+
+.occ { display: none; }
+/* The layers. Falling: a tile repeated over the screen plus one tile more,
+   moved down by one tile and round again, so it never jumps. Corner
+   pictures sit in the margins beside the page where there is room. Under
+   the header: lights, garland or flags; and a hat on the logo. */
+:root[data-decor="on"][data-occasion] .occ { display: block; position: fixed; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
+:root[data-decor="on"][data-occasion] #app { position: relative; z-index: 1; }
+:root[data-decor="on"][data-occasion] .occ i { position: absolute; display: block; }
+:root[data-decor="on"][data-occasion] .occ-fall { --tile: 240px; left: 0; right: 0; top: calc(-1 * var(--tile)); height: calc(100% + var(--tile)); background: var(--occ-fall, none) 0 0 / var(--tile) repeat; opacity: var(--occ-fall-o, .9); animation: occ-fall var(--occ-fall-s, 22s) linear infinite; }
+:root[data-decor="on"][data-occasion] .occ-far { --tile: 150px; background-position: 60px 40px; opacity: calc(var(--occ-fall-o, .9) * .55); animation-duration: calc(var(--occ-fall-s, 22s) * 1.6); }
+:root[data-decor="on"][data-occasion] .occ-ground { left: 0; right: 0; bottom: 0; height: var(--occ-ground-h, 30px); background: var(--occ-ground, none) 0 100% / 200px 100% repeat-x; }
+:root[data-decor="on"][data-occasion] :is(.occ-left, .occ-right) { bottom: calc(var(--occ-ground-h, 30px) * .4); width: 150px; height: 150px; background-size: contain; background-position: center bottom; background-repeat: no-repeat; }
+:root[data-decor="on"][data-occasion] .occ-left { left: max(4px, calc(50% - 560px)); background-image: var(--occ-left, none); }
+:root[data-decor="on"][data-occasion] .occ-right { right: max(4px, calc(50% - 560px)); background-image: var(--occ-right, none); }
+:root[data-decor="on"][data-occasion] .occ-fly { display: none; background-repeat: no-repeat; }
+:root[data-decor="on"][data-occasion] .bar { position: relative; }
+:root[data-decor="on"][data-occasion] .bar::after { content: ""; position: absolute; left: 0; right: 0; top: 100%; z-index: 2; height: var(--occ-strip-h, 20px); background: var(--occ-strip, none) 0 0 / auto 100% repeat-x; pointer-events: none; }
+:root[data-decor="on"][data-occasion] .brand { position: relative; }
+:root[data-decor="on"][data-occasion] .brand::before { content: ""; position: absolute; left: -5px; top: -14px; width: 34px; height: 27px; background: var(--occ-hat, none) center / contain no-repeat; transform: rotate(var(--occ-hat-r, -8deg)); pointer-events: none; }
+:root[data-decor="on"][data-occasion] .page { padding-top: calc(1rem + 8px); }
+@keyframes occ-fall { to { transform: translateY(var(--tile)); } }
+@media (max-width: 1099px) {
+  :root[data-decor="on"][data-occasion] :is(.occ-left, .occ-right) { width: 84px; height: 84px; opacity: .8; }
+}
+
+/* Christmas: snow, lights, trees with presents, a Santa hat; deep red. */
+:root[data-decor="on"][data-occasion="christmas"] {
+  --bg: #e5ecf2;
+  --accent: #9b1b30;
+  --accent-soft: #f8dde2;
+  --occ-fall: url(/decor/snow.svg);
+  --occ-ground: url(/decor/snowbank.svg);
+  --occ-ground-h: 34px;
+  --occ-left: url(/decor/tree.svg);
+  --occ-right: url(/decor/tree.svg);
+  --occ-strip: url(/decor/lights.svg);
+  --occ-strip-h: 22px;
+  --occ-hat: url(/decor/santa-hat.svg);
+}
+:root[data-decor="on"][data-occasion="christmas"] :is(.brand span, h1) { font-family: "Mountains of Christmas", var(--head); font-weight: 700; }
+:root[data-decor="on"][data-occasion="christmas"] .occ-right { transform: scaleX(-1); }
+:root[data-decor="on"][data-occasion="christmas"][data-theme="dark"] {
+  --bg: #0f1519;
+  --accent: #f28b9b;
+  --accent-ink: #2a0910;
+  --accent-soft: #3d1820;
+}
+
+/* New Year: glitter, a garland, fireworks when the page opens, two glasses;
+   black and gold (silver in the dark). */
+:root[data-decor="on"][data-occasion="newyear"] {
+  --bg: #f2f3f7;
+  --accent: #1f2433;
+  --accent-ink: #f5d27a;
+  --accent-soft: #e4e7ef;
+  --occ-fall: url(/decor/sparkles.svg);
+  --occ-fall-s: 34s;
+  --occ-ground: none;
+  --occ-ground-h: 0px;
+  --occ-left: url(/decor/glasses.svg);
+  --occ-strip: url(/decor/tinsel.svg);
+  --occ-hat: url(/decor/party-hat-gold.svg);
+  --occ-hat-r: -14deg;
+}
+:root[data-decor="on"][data-occasion="newyear"] .occ-fly { display: block; top: 6%; width: 180px; height: 180px; background-size: contain; opacity: 0; animation: occ-burst 2.6s ease-out 3 both; }
+:root[data-decor="on"][data-occasion="newyear"] .f1 { left: 8%; background-image: url(/decor/firework-gold.svg); animation-delay: .4s; }
+:root[data-decor="on"][data-occasion="newyear"] .f2 { right: 10%; top: 14%; background-image: url(/decor/firework-pink.svg); animation-delay: 1.3s; }
+:root[data-decor="on"][data-occasion="newyear"] .f3 { left: 44%; top: 2%; width: 140px; height: 140px; background-image: url(/decor/firework-blue.svg); animation-delay: 2.1s; }
+:root[data-decor="on"][data-occasion="newyear"][data-theme="dark"] {
+  --bg: #0b0f1a;
+  --card: #141a28;
+  --accent: #d5dbe6;
+  --accent-ink: #12151d;
+  --accent-soft: #262c38;
+}
+@keyframes occ-burst {
+  0% { opacity: 0; transform: scale(.15); }
+  20% { opacity: 1; }
+  70% { opacity: .9; transform: scale(1); }
+  100% { opacity: 0; transform: scale(1.12) translateY(12px); }
+}
+
+/* Easter: blossoms, grass, eggs and a chick, a twig with feathers, bunny
+   ears; lilac. */
+:root[data-decor="on"][data-occasion="easter"] {
+  --bg: #f7f6ee;
+  --accent: #7444b8;
+  --accent-soft: #ece3fa;
+  --occ-fall: url(/decor/petals.svg);
+  --occ-fall-s: 30s;
+  --occ-ground: url(/decor/grass.svg);
+  --occ-ground-h: 26px;
+  --occ-left: url(/decor/eggs.svg);
+  --occ-right: url(/decor/chick.svg);
+  --occ-strip: url(/decor/twig.svg);
+  --occ-strip-h: 24px;
+  --occ-hat: url(/decor/bunny-ears.svg);
+  --occ-hat-r: 0deg;
+}
+:root[data-decor="on"][data-occasion="easter"][data-theme="dark"] {
+  --accent: #c9a9f7;
+  --accent-ink: #1e0f36;
+  --accent-soft: #2e2442;
+}
+
+/* Halloween: leaves, bats, pumpkins and a ghost, pennants, a witch's hat;
+   purple (orange only in the drawings: it is too close to maybe). */
+:root[data-decor="on"][data-occasion="halloween"] {
+  --bg: #f5f1f7;
+  --accent: #6b2fa8;
+  --accent-soft: #eadcf7;
+  --occ-fall: url(/decor/leaves.svg);
+  --occ-fall-s: 26s;
+  --occ-ground: none;
+  --occ-ground-h: 0px;
+  --occ-left: url(/decor/pumpkins.svg);
+  --occ-right: url(/decor/ghost.svg);
+  --occ-strip: url(/decor/flags-halloween.svg);
+  --occ-strip-h: 24px;
+  --occ-hat: url(/decor/witch-hat.svg);
+  --occ-hat-r: -10deg;
+}
+:root[data-decor="on"][data-occasion="halloween"] .occ-fly { display: block; left: -70px; width: 60px; height: 30px; background: url(/decor/bat.svg) center / contain no-repeat; animation: occ-bat 19s linear infinite; }
+:root[data-decor="on"][data-occasion="halloween"] .f1 { top: 12%; }
+:root[data-decor="on"][data-occasion="halloween"] .f2 { top: 26%; width: 44px; height: 22px; animation-duration: 25s; animation-delay: -9s; }
+:root[data-decor="on"][data-occasion="halloween"] .f3 { top: 7%; width: 36px; height: 18px; animation-duration: 31s; animation-delay: -20s; }
+:root[data-decor="on"][data-occasion="halloween"][data-theme="dark"] {
+  --bg: #120e17;
+  --card: #1c1623;
+  --accent: #c79af5;
+  --accent-ink: #1f0b33;
+  --accent-soft: #2f1c45;
+}
+@keyframes occ-bat {
+  0% { transform: translate(0, 0); }
+  25% { transform: translate(30vw, 24px); }
+  50% { transform: translate(60vw, -10px); }
+  75% { transform: translate(90vw, 20px); }
+  100% { transform: translate(calc(100vw + 140px), 0); }
+}
+
+/* Birthday: confetti, balloons rising, bunting, a cake and presents, a
+   party hat; pink. */
+:root[data-decor="on"][data-occasion="birthday"] {
+  --bg: #faf4f7;
+  --accent: #c2185b;
+  --accent-soft: #fbdbe8;
+  --occ-fall: url(/decor/confetti.svg);
+  --occ-fall-s: 20s;
+  --occ-ground: none;
+  --occ-ground-h: 0px;
+  --occ-left: url(/decor/cake.svg);
+  --occ-right: url(/decor/gifts.svg);
+  --occ-strip: url(/decor/bunting.svg);
+  --occ-strip-h: 24px;
+  --occ-hat: url(/decor/party-hat.svg);
+  --occ-hat-r: -14deg;
+}
+:root[data-decor="on"][data-occasion="birthday"] .occ-fly { display: block; bottom: -130px; width: 44px; height: 110px; background-size: contain; animation: occ-rise 24s linear infinite; }
+:root[data-decor="on"][data-occasion="birthday"] .f1 { left: 4%; background-image: url(/decor/balloon-pink.svg); }
+:root[data-decor="on"][data-occasion="birthday"] .f2 { right: 5%; background-image: url(/decor/balloon-blue.svg); animation-duration: 29s; animation-delay: -11s; }
+:root[data-decor="on"][data-occasion="birthday"] .f3 { left: 12%; width: 36px; height: 90px; background-image: url(/decor/balloon-yellow.svg); animation-duration: 34s; animation-delay: -22s; }
+:root[data-decor="on"][data-occasion="birthday"][data-theme="dark"] {
+  --accent: #f48fb8;
+  --accent-ink: #33091b;
+  --accent-soft: #3d1729;
+}
+@keyframes occ-rise {
+  0% { transform: translate(0, 0) rotate(-4deg); }
+  50% { transform: translate(18px, -60vh) rotate(4deg); }
+  100% { transform: translate(0, calc(-100vh - 160px)) rotate(-4deg); }
+}
+
+/* Nothing moves with reduced motion: the bits stay where they are, and
+   what only makes sense moving is left out. */
+@media (prefers-reduced-motion: reduce) {
+  :root[data-occasion] .occ i { animation: none !important; }
+  :root[data-occasion] .occ-fly { display: none !important; }
+}
+
+/* The theme menu's switch for decorations, below the theme choices. */
+.menu-sep { width: 100%; margin: .2rem 0; border: 0; border-top: 1px solid var(--line); }
+.decor-item .tick { display: inline-flex; width: 1em; }
+.occasions { border: 0; padding: 0; margin: 0 0 1rem; min-width: 0; }
+.occasions .chip-row { margin-bottom: .3rem; }

@@ -25,6 +25,7 @@ export interface Draft extends M.DayWindow {
   tz: string;
   settings: M.Settings;
   holidays: M.HolidayCalendar; // which holidays the calendar marks
+  occasion: M.Occasion | 'none'; // the event page's decorations («Tema»)
   emails: string[]; // the organisers' addresses, one per field (at least one, maybe empty)
   dates: Set<string>;
   times: Set<string>;

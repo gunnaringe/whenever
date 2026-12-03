@@ -4,7 +4,7 @@
 import { t, getLang, LANGS, LANG_NAMES } from './i18n.ts';
 import * as store from './store.ts';
 import { $, $opt, $$, esc, icon, menu } from './ui.ts';
-import { THEMES } from './theme.ts';
+import { THEMES, decorOn } from './theme.ts';
 import { app, leaveOk } from './state.ts';
 import { eventPath, go } from './route.ts';
 
@@ -39,9 +39,14 @@ const dropItems = (items: DropItem[]) => {
 const menuButton = (cls: string, menuId: string, fallbackAct: string, label: string, title: string, face: string) =>
   `<button type="button" class="btn ghost small menu-btn ${cls}" ${canPopover ? `popovertarget="${menuId}"` : `data-act="${fallbackAct}"`} aria-label="${esc(label)}" title="${esc(title)}">${face}<span class="chev" aria-hidden="true">▾</span></button>`;
 
+// The theme choices, then on its own a switch for events' decorations
+// (an on/off, so outside dropItems' one-choice marks and focus).
 export const themeItems = () => {
   const cur = store.getTheme();
-  return dropItems(THEMES.map((x) => ({ attrs: `data-act="theme-set" data-theme="${x}"`, label: t(`theme.${x}`), hint: x === 'auto' ? t('theme.autoHint') : undefined, on: x === cur })));
+  const on = decorOn();
+  return `${dropItems(THEMES.map((x) => ({ attrs: `data-act="theme-set" data-theme="${x}"`, label: t(`theme.${x}`), hint: x === 'auto' ? t('theme.autoHint') : undefined, on: x === cur })))}
+      <hr class="menu-sep">
+      <button type="button" class="menu-item decor-item" role="menuitemcheckbox" aria-checked="${on}" data-act="decor-toggle"><span><span class="tick" aria-hidden="true">${on ? icon('check') : ''}</span>${esc(t('decorations'))}</span><small>${esc(t('decorationsHint'))}</small></button>`;
 };
 export const themeLabel = () => `${t('theme')}: ${t(`theme.${store.getTheme()}`)}`;
 

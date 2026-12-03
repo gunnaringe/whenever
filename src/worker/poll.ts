@@ -302,7 +302,7 @@ export class Poll extends DurableObject<Env> {
   preview(): EventPreview | null {
     if (!this.exists()) return null;
     const ev = this.event();
-    return { name: ev.name, description: ev.description, mode: ev.mode, closed: ev.settings.closed };
+    return { name: ev.name, description: ev.description, mode: ev.mode, closed: ev.settings.closed, occasion: ev.occasion };
   }
 
   // The links an address has here (admin and/or personal), for the email
@@ -351,11 +351,18 @@ export class Poll extends DurableObject<Env> {
   // `sent` is the settings as the client sent them: one it left out keeps
   // its stored value, as an app or API client from before a setting sends
   // the event back without it (the Worker from before sends nothing here).
-  async update(cred: Cred, event: PollEvent, emails: string[] | undefined, sent?: unknown): Promise<Failure | { view: View }> {
+  // keepOccasion: the client sent no `occasion` (one from before it existed),
+  // so the stored one stays; `"none"` or anything unknown clears it.
+  async update(cred: Cred, event: PollEvent, emails: string[] | undefined, sent?: unknown, keepOccasion = false): Promise<Failure | { view: View }> {
     if (!this.exists()) return NOT_FOUND;
     const who = this.who(cred);
     if (who.role !== 'admin') return FORBIDDEN;
     if (sent !== undefined) event = { ...event, settings: settingsOf(sent, this.event().settings) };
+    if (keepOccasion) {
+      const { occasion } = this.event();
+      event = { ...event, occasion };
+      if (!occasion) delete event.occasion;
+    }
     this.setMeta('event', JSON.stringify(event));
     if (emails !== undefined) this.setAdminEmails(emails);
     // Answers to dates or times that are no longer offered are dropped.

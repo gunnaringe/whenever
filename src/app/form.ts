@@ -10,6 +10,7 @@ import { $, $opt, $$, esc, icon, toast, hideToast, ask, menu } from './ui.ts';
 import { calendarHtml, bindPaint } from './calendar.ts';
 import { TimeGrid, weekPages } from './timegrid.ts';
 import { History } from './history.ts';
+import { showOccasion } from './theme.ts';
 import type { Snap } from './history.ts';
 import { type Draft, app, here, draft, data, control, touch, guessHolidays, browserTz, errText } from './state.ts';
 import { eventPath, subUrl, go, closeSub } from './route.ts';
@@ -34,6 +35,7 @@ function newDraft(): Draft {
     tz: browserTz(),
     settings: { ...M.DEFAULT_SETTINGS },
     holidays: guessHolidays(),
+    occasion: 'none',
     emails: [''],
     dates: new Set(),
     times: new Set(),
@@ -55,6 +57,7 @@ function draftFromView(v: M.View): Draft {
     mode: ev.mode,
     settings: { ...ev.settings },
     holidays: M.holidayCal(ev),
+    occasion: ev.occasion ?? 'none',
     emails: v.adminEmails?.length ? [...v.adminEmails] : [''],
     decided: ev.decided ?? null,
   });
@@ -132,7 +135,7 @@ function draftToEvent(d: Draft): Record<string, unknown> & { options: string[] }
   const days = offeredDays(d);
   const start = days[0] ?? M.localToday();
   const end = days[days.length - 1] ?? start;
-  const ev = { name: d.name, description: d.description, location: d.location, mode: d.mode, start, end, settings: { ...d.settings }, holidays: d.holidays, decided: d.decided ?? undefined };
+  const ev = { name: d.name, description: d.description, location: d.location, mode: d.mode, start, end, settings: { ...d.settings }, holidays: d.holidays, occasion: d.occasion, decided: d.decided ?? undefined };
   if (d.mode === 'dates') return { ...ev, options: days };
   return {
     ...ev,
@@ -216,6 +219,7 @@ export function renderForm(v: M.View | null): void {
   }
   const d = app.draft;
   const editing = Boolean(v);
+  showOccasion(d.occasion);
   document.title = `${t(editing ? 'editEvent' : 'newEvent')} · ${t('appName')}`;
   const modeCard = (mode: M.Mode) => `
     <label class="opt-card">
@@ -292,6 +296,7 @@ export function renderForm(v: M.View | null): void {
           ${M.PERMISSIONS.map(check).join('')}
         </fieldset>
         ${editing ? check('closed') : ''}
+        ${occasionField(d)}
         ${field('holidays', t('holidayCal'), `<select name="holidays">${M.HOLIDAY_CALENDARS.map((c) => `<option value="${c}"${d.holidays === c ? ' selected' : ''}>${esc(t(`holidayCal.${c}`))}</option>`).join('')}</select>`, t('holidayCalHint'))}
         ${emailsField(d, editing)}
       </section>
@@ -305,6 +310,18 @@ export function renderForm(v: M.View | null): void {
   refreshDays();
   refreshTimes();
   showDuration();
+}
+
+// «Tema»: the event page's decorations, as chips with a picture each.
+const OCCASION_ICON: Record<M.Occasion | 'none', string> = { none: '', christmas: '🎄', newyear: '🎆', easter: '🐣', halloween: '🎃', birthday: '🎂' };
+function occasionField(d: Draft): string {
+  const chip = (o: M.Occasion | 'none') =>
+    `<label class="chip pick"><input type="radio" name="occasion" value="${o}"${d.occasion === o ? ' checked' : ''}>${OCCASION_ICON[o] ? `<span aria-hidden="true">${OCCASION_ICON[o]}</span>` : ''}${esc(t(`occasion.${o}`))}</label>`;
+  return `<fieldset class="field occasions" data-field="occasion">
+          <legend class="label">${esc(t('occasion'))}</legend>
+          <div class="chip-row">${(['none', ...M.OCCASIONS] as const).map(chip).join('')}</div>
+          <small class="hint">${esc(t('occasionHint'))}</small>
+        </fieldset>`;
 }
 
 // The event form's settings: «se svarene» is `hidden` the other way round;
@@ -345,6 +362,11 @@ function bindForm(): void {
     else if (n === 'tz') {
       d.tz = el.value;
       $('#tz-now').textContent = el.value.replace(/_/g, ' ');
+    }
+    else if (n === 'occasion') {
+      // Shown at once, as a preview; render() puts the event's back on leaving.
+      d.occasion = M.isOccasion(el.value) ? el.value : 'none';
+      showOccasion(d.occasion);
     }
     else if (n === 'holidays' && M.isHolidayCalendar(el.value)) {
       // Only the dots and the Helligdager button change, never the picked days.
@@ -894,7 +916,9 @@ async function submitForm(): Promise<void> {
   try {
     if (v) {
       const { id, token } = here();
-      const { view } = await api<{ view: M.View }>('PUT', `/events/${id}`, { token, body: { event: r.event, emails: em.emails } });
+      // `occasion` always goes along: left out, the server keeps the old one
+      // (sanitizeEvent leaves "none" out).
+      const { view } = await api<{ view: M.View }>('PUT', `/events/${id}`, { token, body: { event: { ...r.event, occasion: d.occasion }, emails: em.emails } });
       d.dirty = false;
       setView(view);
       toast(t('saved'));

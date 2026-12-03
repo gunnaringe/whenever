@@ -107,6 +107,13 @@ test('the holiday calendar is kept with the event, Norway when missing', () => {
   assert.equal(M.holidayCal({ holidays: 'dk' }), 'dk');
 });
 
+test('the occasion is kept with the event; unknown or none leaves it out', () => {
+  for (const o of M.OCCASIONS) assert.equal(event({ ...datesEvent, occasion: o }).occasion, o);
+  assert.equal(event({ ...datesEvent, occasion: 'none' }).occasion, undefined);
+  assert.equal(event({ ...datesEvent, occasion: 'eid' }).occasion, undefined);
+  assert.ok(!('occasion' in event(datesEvent)), 'events without one are stored as before');
+});
+
 test('weekday chips only change the selection', () => {
   const days = M.dateRange('2026-11-02', '2026-11-15'); // two full weeks
   let sel = new Set(days);

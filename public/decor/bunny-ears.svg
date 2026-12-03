@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 32">
+  <!-- Bunny ears on the logo for Easter. -->
+  <path d="M10 30C6 20 6 4 12 2s8 14 6 28Z" fill="#fff" stroke="#d9d2c6" stroke-width="1.2"/>
+  <path d="M11 26C9 19 9 8 12 6s5 11 4 20Z" fill="#f6b7cf"/>
+  <path d="M22 30c0-12 4-26 10-26s4 16-2 28Z" fill="#fff" stroke="#d9d2c6" stroke-width="1.2"/>
+  <path d="M24 27c1-9 4-19 7-19s2 11-2 20Z" fill="#f6b7cf"/>
+</svg>
