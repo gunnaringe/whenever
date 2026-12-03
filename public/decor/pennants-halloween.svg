@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 26">
+  <!-- Orange, violet and bone-white pennants under the header for Halloween; repeats. -->
+  <path d="M0 2Q60 10 120 2" fill="none" stroke="#8a7a9c" stroke-width="1.2"/>
+  <path d="M6 3.4l12 1.4-5 14Z" fill="#ee7b23"/><path d="M36 5.6l12 .8-6 14Z" fill="#8b4fc9"/>
+  <path d="M66 6l12-.6-5 14Z" fill="#efe6d4"/><path d="M96 4.6l12-1.6-5 14Z" fill="#ee7b23"/>
+  <circle cx="44.5" cy="12" r="1.5" fill="#170d22"/><circle cx="71.5" cy="11.5" r="1.4" fill="#170d22"/>
+</svg>
