@@ -2145,7 +2145,7 @@ check(true, 'auto follows the device switching to dark');
   const html = await (await fetch(`${BASE}/e/${id}`)).text();
   check(/<html[^>]* data-occasion="christmas"/.test(html), 'the Worker puts data-occasion on <html> for the first paint');
   await shot(oc, '25-occasion-christmas', false);
-  check(await oc.evaluate(() => getComputedStyle(document.querySelector('.occ-snow')).display === 'block'), 'Christmas has the snow canvas');
+  check(await oc.evaluate(() => getComputedStyle(document.querySelector('.occ-canvas')).display === 'block'), 'Christmas has the snow canvas');
   // Visitors see them too.
   const vis = await page();
   await vis.goto(`${BASE}/e/${id}`);

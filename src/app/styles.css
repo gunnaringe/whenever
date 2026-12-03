@@ -1065,9 +1065,11 @@ button.cal-day { cursor: pointer; touch-action: manipulation; -webkit-touch-call
 @keyframes occ-twinkle { from { opacity: .25; } to { opacity: 1; } }
 :root[data-decor="on"][data-occasion="christmas"] .occ-right { transform: scaleX(-1); }
 /* Falling snow, as on the clock: spinning six-armed crystals drawn on a
-   canvas (decor.ts) over the page, and snow lying on the cards' tops. */
-.occ-snow { display: none; }
-:root[data-decor="on"][data-occasion="christmas"] .occ-snow { display: block; position: fixed; inset: 0; width: 100%; height: 100%; z-index: 3; pointer-events: none; }
+   canvas (decor.ts) over the page, and snow lying on the cards' tops.
+   Halloween's leaves fall on the same canvas, behind the cards. */
+.occ-canvas { display: none; }
+:root[data-decor="on"]:is([data-occasion="christmas"], [data-occasion="halloween"]) .occ-canvas { display: block; position: fixed; inset: 0; width: 100%; height: 100%; z-index: 3; pointer-events: none; }
+:root[data-decor="on"][data-occasion="halloween"] .occ-canvas { z-index: 0; }
 :root[data-decor="on"][data-occasion="christmas"] .card { position: relative; }
 :root[data-decor="on"][data-occasion="christmas"] .card::after {
   content: "";
@@ -1190,8 +1192,9 @@ button.cal-day { cursor: pointer; touch-action: manipulation; -webkit-touch-call
   --accent-soft: #2e2442;
 }
 
-/* Halloween: a full moon over a graveyard, fog drifting along the ground,
-   bats flapping across, a spider on its thread, lit jack-o'-lanterns that
+/* Halloween: a full moon over a graveyard, leaves falling through the air
+   (decor.ts), fog drifting along the ground,
+   bats flying across, a spider on its thread, lit jack-o'-lanterns that
    flicker and a ghost that floats; ember headings, violet buttons (orange
    only in the drawings and the headings: it is too close to maybe). */
 :root[data-decor="on"][data-occasion="halloween"] {
@@ -1206,9 +1209,7 @@ button.cal-day { cursor: pointer; touch-action: manipulation; -webkit-touch-call
   --accent-soft: rgb(185 138 242 / .18);
   --heat0: rgb(220 190 255 / .07);
   --shadow: 0 1px 0 rgb(220 190 255 / .05) inset, 0 20px 40px -24px rgb(0 0 0 / .8);
-  --occ-fall: url(/decor/leaves.svg);
-  --occ-fall-o: .5;
-  --occ-fall-s: 30s;
+  --occ-fall: none;
   --occ-ground: url(/decor/graveyard.svg);
   --occ-ground-h: 96px;
   --occ-ground-w: 480px;

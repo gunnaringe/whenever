@@ -41,7 +41,8 @@ transforming (enums, namespaces, parameter properties) is off
     (`bindPaint`). `timegrid.ts`: the drag-to-paint time grid (`TimeGrid`).
   - `theme.ts`: the colour theme; `theme-head.ts` is its entry for the
     small classic script in `<head>` (see Themes below). `decor.ts`: the
-    occasions' parts that need code (Christmas snow, the Easter eggs).
+    occasions' parts that need code (Christmas snow, Halloween leaves,
+    the Easter eggs).
   - `styles.css`: the one stylesheet.
   - `vendor/qrcodegen.js`: Nayuki's MIT QR library, copied from scorepad,
     with types in `qrcodegen.d.ts`. Don't edit by hand.
@@ -482,8 +483,11 @@ transforming (enums, namespaces, parameter properties) is off
   `fonts/OFL-DancingScript.txt`), and the dark theme's yes, maybe, pick and
   heat. Its lights, glows, snowbank and the snow lying on the cards are
   world-clock's, and so is its snow: spinning six-armed crystals on a
-  canvas over the page (`.occ-snow`, `decor.ts`), run only while Christmas
-  shows (a `MutationObserver` on `<html>`) and never with reduced motion. New Year and
+  canvas over the page (`.occ-canvas`, `decor.ts`), run only while Christmas
+  or Halloween shows (a `MutationObserver` on `<html>`) and never with
+  reduced motion. Halloween's leaves fall on the same canvas, behind the
+  cards: each swings like a pendulum as it sinks (fastest through the
+  middle of a swing), tilts into it, and may tumble, showing its paler back. New Year and
   Halloween are night on every device too (the shared "Night" block holds
   the dark status colours and the glass cards): New Year a city at midnight,
   gold headings and buttons, fireworks as two rings of sparks per `.occ-fly`
