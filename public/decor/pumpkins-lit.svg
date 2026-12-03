@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 130 84">
+  <!-- Jack-o'-lanterns lit from inside: a bottom corner for Halloween (the CSS flickers a glow behind them). -->
+  <defs>
+    <radialGradient id="o" cx=".45" cy=".4" r=".7"><stop offset="0" stop-color="#ffa63d"/><stop offset=".7" stop-color="#e46a12"/><stop offset="1" stop-color="#a8430a"/></radialGradient>
+    <radialGradient id="l" cx=".5" cy=".6" r=".6"><stop offset="0" stop-color="#fff7c2"/><stop offset=".5" stop-color="#ffd23f"/><stop offset="1" stop-color="#ff9a1a"/></radialGradient>
+  </defs>
+  <ellipse cx="44" cy="56" rx="36" ry="27" fill="url(#o)"/>
+  <path d="M44 29c-9 8-9 46 0 54M44 29c9 8 9 46 0 54M21 35c-7 12-7 33 2 44M67 35c7 12 7 33-2 44" stroke="#9c3f08" stroke-width="1.8" fill="none" opacity=".7"/>
+  <path d="M42 30c0-9 3-13 9-15" stroke="#3f5a1e" stroke-width="5" stroke-linecap="round" fill="none"/>
+  <g fill="url(#l)"><path d="M26 49l8-9 7 9ZM47 49l7-9 8 9Z"/><path d="M41 54l3-5 3 5Z"/><path d="M24 62q20 16 40 0l-5 4-4-3-5 5-5-5-5 5-4-3Z"/></g>
+  <ellipse cx="104" cy="66" rx="24" ry="17" fill="url(#o)"/>
+  <path d="M104 49c-5 6-5 28 0 34M104 49c5 6 5 28 0 34" stroke="#9c3f08" stroke-width="1.6" fill="none" opacity=".7"/>
+  <path d="M103 50c0-6 2-9 6-10" stroke="#3f5a1e" stroke-width="4" stroke-linecap="round" fill="none"/>
+  <g fill="url(#l)"><path d="M93 63l4-6 4 6ZM107 63l4-6 4 6Z"/><path d="M95 70q9 7 18 0l-3 1.5-3-1.5-3 2-3-2-3 1.5Z"/></g>
+</svg>

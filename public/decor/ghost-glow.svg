@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 90 100">
+  <!-- A friendly ghost, a little see-through: a bottom corner for Halloween (the CSS makes it float). -->
+  <defs>
+    <radialGradient id="a" cx=".5" cy=".5" r=".5"><stop offset=".55" stop-color="#e9ddff" stop-opacity=".35"/><stop offset="1" stop-color="#e9ddff" stop-opacity="0"/></radialGradient>
+    <linearGradient id="b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity=".96"/><stop offset=".75" stop-color="#efe8ff" stop-opacity=".9"/><stop offset="1" stop-color="#efe8ff" stop-opacity=".35"/></linearGradient>
+  </defs>
+  <circle cx="45" cy="46" r="44" fill="url(#a)"/>
+  <path d="M15 92V44a30 30 0 0 1 60 0v48c-4-6-8-6-10 0-3-6-8-6-10 0-3-6-7-6-10 0-3-6-7-6-10 0-2-6-6-6-10 0-3-6-7-6-10 0Z" fill="url(#b)"/>
+  <ellipse cx="35" cy="44" rx="4.2" ry="6" fill="#241634"/><ellipse cx="55" cy="44" rx="4.2" ry="6" fill="#241634"/>
+  <ellipse cx="45" cy="59" rx="5" ry="6" fill="#241634"/>
+  <circle cx="27" cy="53" r="3.6" fill="#f6b7cf" opacity=".55"/><circle cx="63" cy="53" r="3.6" fill="#f6b7cf" opacity=".55"/>
+  <path d="M15 58c-7-2-10 2-11 6 4-1 7 0 11 2M75 58c7-2 10 2 11 6-4-1-7 0-11 2" fill="url(#b)"/>
+</svg>

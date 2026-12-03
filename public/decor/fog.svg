@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 160" preserveAspectRatio="none">
+  <!-- Fog for Halloween, drifted sideways by the CSS; repeats across. -->
+  <defs><radialGradient id="f"><stop offset="0" stop-color="#d9cdea" stop-opacity=".34"/><stop offset="1" stop-color="#d9cdea" stop-opacity="0"/></radialGradient></defs>
+  <g fill="url(#f)"><ellipse cx="0" cy="118" rx="170" ry="44"/><ellipse cx="150" cy="104" rx="150" ry="36"/><ellipse cx="300" cy="124" rx="190" ry="40"/><ellipse cx="450" cy="108" rx="160" ry="34"/><ellipse cx="600" cy="118" rx="170" ry="44"/></g>
+</svg>

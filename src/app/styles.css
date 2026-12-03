@@ -945,7 +945,7 @@ button.cal-day { cursor: pointer; touch-action: manipulation; -webkit-touch-call
 :root[data-decor="on"][data-occasion] .occ i { position: absolute; display: block; }
 :root[data-decor="on"][data-occasion] .occ-fall { --tile: 240px; left: 0; right: 0; top: calc(-1 * var(--tile)); height: calc(100% + var(--tile)); background: var(--occ-fall, none) 0 0 / var(--tile) repeat; opacity: var(--occ-fall-o, .9); animation: occ-fall var(--occ-fall-s, 22s) linear infinite; }
 :root[data-decor="on"][data-occasion] .occ-far { --tile: 150px; background-position: 60px 40px; opacity: calc(var(--occ-fall-o, .9) * .55); animation-duration: calc(var(--occ-fall-s, 22s) * 1.6); }
-:root[data-decor="on"][data-occasion] .occ-ground { left: 0; right: 0; bottom: 0; height: var(--occ-ground-h, 30px); background: var(--occ-ground, none) 0 100% / 200px 100% repeat-x; }
+:root[data-decor="on"][data-occasion] .occ-ground { left: 0; right: 0; bottom: 0; height: var(--occ-ground-h, 30px); background: var(--occ-ground, none) 0 100% / var(--occ-ground-w, 200px) 100% repeat-x; }
 :root[data-decor="on"][data-occasion] :is(.occ-left, .occ-right) { bottom: calc(var(--occ-ground-h, 30px) * .4); width: 150px; height: 150px; background-size: contain; background-position: center bottom; background-repeat: no-repeat; }
 :root[data-decor="on"][data-occasion] .occ-left { left: max(4px, calc(50% - 560px)); background-image: var(--occ-left, none); }
 :root[data-decor="on"][data-occasion] .occ-right { right: max(4px, calc(50% - 560px)); background-image: var(--occ-right, none); }
@@ -960,14 +960,34 @@ button.cal-day { cursor: pointer; touch-action: manipulation; -webkit-touch-call
   :root[data-decor="on"][data-occasion] :is(.occ-left, .occ-right) { width: 84px; height: 84px; opacity: .8; }
 }
 
-/* Christmas, as on clock.apphub.casa: a warm, dark room lit by candles and
-   tree lights, on every device (light or dark). Cream text, champagne gold
-   for what stands out (metallic on the headings and the main buttons), red
-   and green only in the drawings; yes, maybe, the pick and the heat are the
-   dark theme's. Behind the page: out-of-focus lights (bokeh), seen blurred
-   through the cards, and snow. */
-:root[data-decor="on"][data-occasion="christmas"] {
+/* Night: Christmas, New Year and Halloween are dark on every device (light
+   or dark): a sky or room behind glass cards. Yes, maybe, the pick and the
+   heat are the dark theme's; each occasion sets its own palette below. */
+:root[data-decor="on"]:is([data-occasion="christmas"], [data-occasion="newyear"], [data-occasion="halloween"]) {
   color-scheme: dark;
+  --yes: #2bb866;
+  --yes-ink: #04210f;
+  --yes-soft: #12391f;
+  --maybe: #f0b631;
+  --maybe-ink: #2b1d00;
+  --maybe-soft: #3d300c;
+  --pick: #6ea8fe;
+  --pick-ink: #0b1a33;
+  --na: rgb(0 0 0 / .2);
+  --danger: #ff8a78;
+  --ok-bg: #11302a;
+  --warn-bg: #3a2a12;
+  --info-bg: #13283d;
+  --gold-metal: linear-gradient(135deg, #fff1c8 0%, #e3c27c 22%, #ad8336 48%, #f1d999 62%, #a2772d 84%, #d6b26a 100%);
+}
+:root[data-decor="on"]:is([data-occasion="christmas"], [data-occasion="newyear"], [data-occasion="halloween"]) :is(.card, .bar) { backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+
+/* Christmas, as on clock.apphub.casa: a warm, dark room lit by candles and
+   tree lights. Cream text, champagne gold for what stands out (metallic on
+   the headings and the main buttons), red and green only in the drawings.
+   Behind the page: out-of-focus lights (bokeh), seen blurred through the
+   cards, and snow. */
+:root[data-decor="on"][data-occasion="christmas"] {
   --bg: #1c1412;
   --card: rgb(36 26 22 / .72);
   --ink: #fbf3e6;
@@ -977,22 +997,8 @@ button.cal-day { cursor: pointer; touch-action: manipulation; -webkit-touch-call
   --accent: #e3c27c;
   --accent-ink: #24170a;
   --accent-soft: rgb(216 181 109 / .18);
-  --yes: #2bb866;
-  --yes-ink: #04210f;
-  --yes-soft: #12391f;
-  --maybe: #f0b631;
-  --maybe-ink: #2b1d00;
-  --maybe-soft: #3d300c;
   --heat0: rgb(255 236 205 / .07);
-  --pick: #6ea8fe;
-  --pick-ink: #0b1a33;
-  --na: rgb(0 0 0 / .2);
-  --danger: #ff8a78;
-  --ok-bg: #11302a;
-  --warn-bg: #3a2a12;
-  --info-bg: #13283d;
   --shadow: 0 1px 0 rgb(255 236 205 / .05) inset, 0 20px 40px -24px rgb(0 0 0 / .7);
-  --gold-metal: linear-gradient(135deg, #fff1c8 0%, #e3c27c 22%, #ad8336 48%, #f1d999 62%, #a2772d 84%, #d6b26a 100%);
   --occ-fall: url(/decor/snow.svg);
   --occ-fall-o: .75;
   --occ-ground: url(/decor/snowbank.svg);
@@ -1026,7 +1032,6 @@ button.cal-day { cursor: pointer; touch-action: manipulation; -webkit-touch-call
     var(--bg);
   background-attachment: fixed;
 }
-:root[data-decor="on"][data-occasion="christmas"] :is(.card, .bar) { backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
 /* Headings in a metallic gold script; script fonts read small, so larger. */
 :root[data-decor="on"][data-occasion="christmas"] :is(.brand span, h1, h2) {
   font-family: "Dancing Script", var(--head);
@@ -1061,38 +1066,95 @@ button.cal-day { cursor: pointer; touch-action: manipulation; -webkit-touch-call
 @keyframes occ-twinkle { from { opacity: .25; } to { opacity: 1; } }
 :root[data-decor="on"][data-occasion="christmas"] .occ-right { transform: scaleX(-1); }
 
-/* New Year: glitter, a garland, fireworks when the page opens, two glasses;
-   black and gold (silver in the dark). */
+/* New Year: midnight over a city (on phones the fireworks glow through the
+   glass cards), gold for what stands out (metallic on the
+   headings and the main buttons), glitter, a garland, two glasses, and
+   fireworks: a few when the page opens, then one now and then. Each
+   firework is two rings of sparks (::before, ::after) that burst out, hang,
+   droop and twinkle away; seen blurred through the cards too. */
 :root[data-decor="on"][data-occasion="newyear"] {
-  --bg: #f2f3f7;
-  --accent: #1f2433;
-  --accent-ink: #f5d27a;
-  --accent-soft: #e4e7ef;
+  --bg: #0a0f1f;
+  --card: rgb(17 23 42 / .74);
+  --ink: #eef2fb;
+  --muted: #b9c3d9;
+  --line: rgb(205 220 255 / .14);
+  --soft: rgb(205 220 255 / .07);
+  --accent: #ecd08a;
+  --accent-ink: #1d1606;
+  --accent-soft: rgb(236 208 138 / .16);
+  --heat0: rgb(205 220 255 / .07);
+  --shadow: 0 1px 0 rgb(205 220 255 / .05) inset, 0 20px 40px -24px rgb(0 0 0 / .8);
   --occ-fall: url(/decor/sparkles.svg);
-  --occ-fall-s: 34s;
-  --occ-ground: none;
-  --occ-ground-h: 0px;
+  --occ-fall-o: .6;
+  --occ-fall-s: 40s;
+  --occ-ground: url(/decor/skyline.svg);
+  --occ-ground-h: 64px;
+  --occ-ground-w: 400px;
   --occ-left: url(/decor/glasses.svg);
   --occ-strip: url(/decor/tinsel.svg);
   --occ-hat: url(/decor/party-hat-gold.svg);
   --occ-hat-r: -14deg;
 }
-:root[data-decor="on"][data-occasion="newyear"] .occ-fly { display: block; top: 6%; width: 180px; height: 180px; background-size: contain; opacity: 0; animation: occ-burst 2.6s ease-out 3 both; }
-:root[data-decor="on"][data-occasion="newyear"] .f1 { left: 8%; background-image: url(/decor/firework-gold.svg); animation-delay: .4s; }
-:root[data-decor="on"][data-occasion="newyear"] .f2 { right: 10%; top: 14%; background-image: url(/decor/firework-pink.svg); animation-delay: 1.3s; }
-:root[data-decor="on"][data-occasion="newyear"] .f3 { left: 44%; top: 2%; width: 140px; height: 140px; background-image: url(/decor/firework-blue.svg); animation-delay: 2.1s; }
-:root[data-decor="on"][data-occasion="newyear"][data-theme="dark"] {
-  --bg: #0b0f1a;
-  --card: #141a28;
-  --accent: #d5dbe6;
-  --accent-ink: #12151d;
-  --accent-soft: #262c38;
+:root[data-decor="on"][data-occasion="newyear"] body {
+  background:
+    radial-gradient(70rem 22rem at 50% 104%, rgb(132 96 210 / .38), transparent 70%),
+    radial-gradient(50rem 30rem at 12% -8%, rgb(64 98 190 / .28), transparent 70%),
+    radial-gradient(40rem 26rem at 92% 4%, rgb(150 70 160 / .16), transparent 70%),
+    linear-gradient(#050814, #0b1330 58%, #191a40);
+  background-attachment: fixed;
 }
-@keyframes occ-burst {
-  0% { opacity: 0; transform: scale(.15); }
-  20% { opacity: 1; }
-  70% { opacity: .9; transform: scale(1); }
-  100% { opacity: 0; transform: scale(1.12) translateY(12px); }
+:root[data-decor="on"][data-occasion="newyear"] :is(.brand span, h1, h2) {
+  background: var(--gold-metal);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+:root[data-decor="on"][data-occasion="newyear"] .btn.primary {
+  background: var(--gold-metal);
+  border-color: #ad8336;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / .5), inset 0 -1px 0 rgb(0 0 0 / .25);
+}
+:root[data-decor="on"][data-occasion="newyear"] .occ-fly { display: block; width: var(--fw, 230px); height: var(--fw, 230px); }
+:root[data-decor="on"][data-occasion="newyear"] .occ-fly::before,
+:root[data-decor="on"][data-occasion="newyear"] .occ-fly::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  background: var(--fw-a) center / contain no-repeat;
+  animation: occ-fw-out var(--fw-p, 9s) cubic-bezier(.15, .75, .3, 1) var(--fw-d, 0s) infinite both;
+}
+/* The inner ring, with the flash at the middle. */
+:root[data-decor="on"][data-occasion="newyear"] .occ-fly::after {
+  inset: 20%;
+  background: var(--fw-b) center / contain no-repeat, radial-gradient(circle, rgb(255 250 235 / .95), rgb(255 214 150 / .4) 14%, transparent 34%);
+  animation-name: occ-fw-in;
+}
+:root[data-decor="on"][data-occasion="newyear"] .f1 { left: max(0px, calc(50% - 620px)); top: 8%; --fw-a: url(/decor/fw-gold.svg); --fw-b: url(/decor/fw-rose.svg); --fw-p: 8s; --fw-d: .3s; }
+:root[data-decor="on"][data-occasion="newyear"] .f2 { right: max(0px, calc(50% - 620px)); top: 22%; --fw-a: url(/decor/fw-cyan.svg); --fw-b: url(/decor/fw-white.svg); --fw-p: 10.5s; --fw-d: 1.5s; }
+:root[data-decor="on"][data-occasion="newyear"] .f3 { left: max(10px, calc(50% - 590px)); top: 48%; --fw: 180px; --fw-a: url(/decor/fw-violet.svg); --fw-b: url(/decor/fw-gold.svg); --fw-p: 12.5s; --fw-d: 2.7s; }
+@media (max-width: 700px) {
+  :root[data-decor="on"][data-occasion="newyear"] .occ-fly { --fw: 170px; }
+  :root[data-decor="on"][data-occasion="newyear"] .f1 { left: 4%; top: 90px; }
+  :root[data-decor="on"][data-occasion="newyear"] .f2 { right: 2%; top: 36%; }
+  :root[data-decor="on"][data-occasion="newyear"] .f3 { left: 22%; top: 64%; --fw: 150px; }
+}
+@keyframes occ-fw-out {
+  0% { opacity: 0; transform: scale(.06); }
+  2% { opacity: 1; }
+  12% { transform: scale(.94); }
+  20% { opacity: .95; transform: translateY(4%) scale(1); }
+  23% { opacity: .4; }
+  25% { opacity: .9; }
+  28% { opacity: .3; }
+  32%, 100% { opacity: 0; transform: translateY(12%) scale(1.04); }
+}
+@keyframes occ-fw-in {
+  0% { opacity: 0; transform: scale(.1); }
+  2% { opacity: 1; }
+  9% { transform: scale(1); }
+  14% { opacity: .9; }
+  20%, 100% { opacity: 0; transform: translateY(8%) scale(1.06); }
 }
 
 /* Easter: blossoms, grass, eggs and a chick, a twig with feathers, bunny
@@ -1113,45 +1175,126 @@ button.cal-day { cursor: pointer; touch-action: manipulation; -webkit-touch-call
   --occ-hat-r: 0deg;
 }
 :root[data-decor="on"][data-occasion="easter"][data-theme="dark"] {
+  --bg: #15161a;
   --accent: #c9a9f7;
   --accent-ink: #1e0f36;
   --accent-soft: #2e2442;
 }
 
-/* Halloween: leaves, bats, pumpkins and a ghost, pennants, a witch's hat;
-   purple (orange only in the drawings: it is too close to maybe). */
+/* Halloween: a full moon over a graveyard, fog drifting along the ground,
+   bats flapping across, a spider on its thread, lit jack-o'-lanterns that
+   flicker and a ghost that floats; ember headings, violet buttons (orange
+   only in the drawings and the headings: it is too close to maybe). */
 :root[data-decor="on"][data-occasion="halloween"] {
-  --bg: #f5f1f7;
-  --accent: #6b2fa8;
-  --accent-soft: #eadcf7;
+  --bg: #120a1c;
+  --card: rgb(30 18 42 / .74);
+  --ink: #f3ecfa;
+  --muted: #c8b8da;
+  --line: rgb(220 190 255 / .14);
+  --soft: rgb(220 190 255 / .07);
+  --accent: #b98af2;
+  --accent-ink: #1b0a2e;
+  --accent-soft: rgb(185 138 242 / .18);
+  --heat0: rgb(220 190 255 / .07);
+  --shadow: 0 1px 0 rgb(220 190 255 / .05) inset, 0 20px 40px -24px rgb(0 0 0 / .8);
   --occ-fall: url(/decor/leaves.svg);
-  --occ-fall-s: 26s;
-  --occ-ground: none;
-  --occ-ground-h: 0px;
-  --occ-left: url(/decor/pumpkins.svg);
-  --occ-right: url(/decor/ghost.svg);
-  --occ-strip: url(/decor/flags-halloween.svg);
+  --occ-fall-o: .5;
+  --occ-fall-s: 30s;
+  --occ-ground: url(/decor/graveyard.svg);
+  --occ-ground-h: 96px;
+  --occ-ground-w: 480px;
+  --occ-left: url(/decor/pumpkins-lit.svg);
+  --occ-right: url(/decor/ghost-glow.svg);
+  --occ-strip: url(/decor/pennants-halloween.svg);
   --occ-strip-h: 24px;
   --occ-hat: url(/decor/witch-hat.svg);
   --occ-hat-r: -10deg;
 }
-:root[data-decor="on"][data-occasion="halloween"] .occ-fly { display: block; left: -70px; width: 60px; height: 30px; background: url(/decor/bat.svg) center / contain no-repeat; animation: occ-bat 19s linear infinite; }
-:root[data-decor="on"][data-occasion="halloween"] .f1 { top: 12%; }
-:root[data-decor="on"][data-occasion="halloween"] .f2 { top: 26%; width: 44px; height: 22px; animation-duration: 25s; animation-delay: -9s; }
-:root[data-decor="on"][data-occasion="halloween"] .f3 { top: 7%; width: 36px; height: 18px; animation-duration: 31s; animation-delay: -20s; }
-:root[data-decor="on"][data-occasion="halloween"][data-theme="dark"] {
-  --bg: #120e17;
-  --card: #1c1623;
-  --accent: #c79af5;
-  --accent-ink: #1f0b33;
-  --accent-soft: #2f1c45;
+/* The moon (with two shadows on it) and its glow, drawn once. */
+:root[data-decor="on"][data-occasion="halloween"] body {
+  background:
+    radial-gradient(circle 9px at calc(84% - 12px) calc(15% - 10px), rgb(214 198 150 / .55) 90%, transparent),
+    radial-gradient(circle 6px at calc(84% + 14px) calc(15% + 8px), rgb(214 198 150 / .45) 90%, transparent),
+    radial-gradient(circle 40px at 84% 15%, #fbf3d2 97%, transparent),
+    radial-gradient(circle 230px at 84% 15%, rgb(255 238 190 / .26), rgb(255 238 190 / .08) 55%, transparent),
+    radial-gradient(60rem 26rem at 50% 108%, rgb(118 48 160 / .4), transparent 70%),
+    linear-gradient(#0c0615, #1b0f2b 55%, #2a1338);
+  background-attachment: fixed;
 }
+:root[data-decor="on"][data-occasion="halloween"] :is(.brand span, h1, h2) {
+  background: linear-gradient(180deg, #ffe39a, #ffa23a 55%, #e2581c);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 0 10px rgb(255 140 40 / .3));
+}
+:root[data-decor="on"][data-occasion="halloween"] .btn.primary { box-shadow: 0 0 18px rgb(185 138 242 / .35); }
+/* Fog: a tile wider than the screen, drifted one tile sideways and round
+   again, in front of the graveyard. */
+:root[data-decor="on"][data-occasion="halloween"] .occ-far {
+  z-index: 1;
+  top: auto;
+  bottom: 0;
+  left: 0;
+  right: auto;
+  width: calc(100% + 600px);
+  height: 170px;
+  background: url(/decor/fog.svg) 0 100% / 600px 100% repeat-x;
+  opacity: 1;
+  animation: occ-drift 50s linear infinite;
+}
+@keyframes occ-drift { to { transform: translateX(-600px); } }
+:root[data-decor="on"][data-occasion="halloween"] .occ-left { bottom: 30px; }
+:root[data-decor="on"][data-occasion="halloween"] .occ-right { bottom: 58px; animation: occ-float 5s ease-in-out infinite alternate; }
+@keyframes occ-float { to { transform: translateY(-16px); } }
+/* The jack-o'-lanterns' light on the ground, flickering. */
+:root[data-decor="on"][data-occasion="halloween"] .occ::before {
+  content: "";
+  position: absolute;
+  left: max(4px, calc(50% - 560px));
+  bottom: 0;
+  width: 150px;
+  height: 160px;
+  background: radial-gradient(closest-side, rgb(255 150 40 / .45), rgb(255 120 30 / .15) 60%, transparent);
+  animation: occ-flicker 2.8s linear infinite;
+}
+@keyframes occ-flicker {
+  0% { opacity: .7; } 8% { opacity: .95; } 12% { opacity: .6; } 30% { opacity: .9; }
+  46% { opacity: .72; } 60% { opacity: 1; } 75% { opacity: .62; } 88% { opacity: .9; } 100% { opacity: .7; }
+}
+/* Bats: a body flying across, its wings (::before, ::after) flapping. */
+:root[data-decor="on"][data-occasion="halloween"] :is(.f1, .f2) { display: block; left: -80px; width: 4.2em; height: 2em; background: url(/decor/bat-body.svg) center 30% / 1em 1.2em no-repeat; animation: occ-bat 19s linear infinite; filter: drop-shadow(0 0 4px rgb(205 175 255 / .45)); }
+:root[data-decor="on"][data-occasion="halloween"] :is(.f1, .f2)::before,
+:root[data-decor="on"][data-occasion="halloween"] :is(.f1, .f2)::after {
+  content: "";
+  position: absolute;
+  top: .25em;
+  width: 1.9em;
+  height: 1.2em;
+  background: url(/decor/bat-wing.svg) center / contain no-repeat;
+  animation: occ-flap .26s ease-in-out infinite alternate;
+}
+:root[data-decor="on"][data-occasion="halloween"] :is(.f1, .f2)::before { right: calc(50% + .3em); transform-origin: 100% 30%; }
+:root[data-decor="on"][data-occasion="halloween"] :is(.f1, .f2)::after { left: calc(50% + .3em); transform-origin: 0 30%; animation-name: occ-flap-r; }
+@keyframes occ-flap { from { transform: scaleY(1); } to { transform: scaleY(-.45); } }
+@keyframes occ-flap-r { from { transform: scale(-1, 1); } to { transform: scale(-1, -.45); } }
+:root[data-decor="on"][data-occasion="halloween"] .f1 { top: 14%; font-size: 18px; }
+:root[data-decor="on"][data-occasion="halloween"] .f2 { top: 30%; font-size: 13px; animation-duration: 25s; animation-delay: -9s; }
+:root[data-decor="on"][data-occasion="halloween"] .f2::before,
+:root[data-decor="on"][data-occasion="halloween"] .f2::after { animation-duration: .21s; }
 @keyframes occ-bat {
   0% { transform: translate(0, 0); }
   25% { transform: translate(30vw, 24px); }
   50% { transform: translate(60vw, -10px); }
   75% { transform: translate(90vw, 20px); }
-  100% { transform: translate(calc(100vw + 140px), 0); }
+  100% { transform: translate(calc(100vw + 160px), 0); }
+}
+/* The spider, going up and down its thread. */
+:root[data-decor="on"][data-occasion="halloween"] .f3 { display: block; right: max(30px, calc(50% - 590px)); top: 190px; width: 30px; height: 27px; background: url(/decor/spider.svg) center / contain no-repeat; filter: drop-shadow(0 0 3px rgb(205 175 255 / .4)); animation: occ-dangle 7s ease-in-out infinite alternate; }
+:root[data-decor="on"][data-occasion="halloween"] .f3::before { content: ""; position: absolute; left: 50%; bottom: 80%; width: 1px; height: 100vh; background: rgb(225 210 245 / .45); }
+@keyframes occ-dangle { from { transform: translateY(-50px); } to { transform: translateY(40px); } }
+@media (max-width: 1099px) {
+  :root[data-decor="on"][data-occasion="halloween"] .occ::before { width: 90px; height: 100px; }
 }
 
 /* Birthday: confetti, balloons rising, bunting, a cake and presents, a
@@ -1176,6 +1319,7 @@ button.cal-day { cursor: pointer; touch-action: manipulation; -webkit-touch-call
 :root[data-decor="on"][data-occasion="birthday"] .f2 { right: 5%; background-image: url(/decor/balloon-blue.svg); animation-duration: 29s; animation-delay: -11s; }
 :root[data-decor="on"][data-occasion="birthday"] .f3 { left: 12%; width: 36px; height: 90px; background-image: url(/decor/balloon-yellow.svg); animation-duration: 34s; animation-delay: -22s; }
 :root[data-decor="on"][data-occasion="birthday"][data-theme="dark"] {
+  --bg: #1a1218;
   --accent: #f48fb8;
   --accent-ink: #33091b;
   --accent-soft: #3d1729;
@@ -1186,10 +1330,25 @@ button.cal-day { cursor: pointer; touch-action: manipulation; -webkit-touch-call
   100% { transform: translate(0, calc(-100vh - 160px)) rotate(-4deg); }
 }
 
+/* Soft spring light behind the page (and its night version in the dark). */
+:root[data-decor="on"][data-occasion="easter"] { --wash-a: rgb(196 168 240 / .32); --wash-b: rgb(168 222 170 / .34); --wash-c: rgb(255 226 140 / .3); }
+:root[data-decor="on"][data-occasion="easter"][data-theme="dark"] { --wash-a: rgb(150 110 220 / .16); --wash-b: rgb(90 170 110 / .12); --wash-c: rgb(230 190 90 / .08); }
+:root[data-decor="on"][data-occasion="birthday"] { --wash-a: rgb(255 170 205 / .36); --wash-b: rgb(170 205 255 / .3); --wash-c: rgb(255 214 150 / .3); }
+:root[data-decor="on"][data-occasion="birthday"][data-theme="dark"] { --wash-a: rgb(230 90 150 / .16); --wash-b: rgb(90 130 230 / .12); --wash-c: rgb(230 170 90 / .08); }
+:root[data-decor="on"]:is([data-occasion="easter"], [data-occasion="birthday"]) body {
+  background:
+    radial-gradient(50rem 34rem at 0% 0%, var(--wash-a), transparent 70%),
+    radial-gradient(50rem 34rem at 100% 100%, var(--wash-b), transparent 70%),
+    radial-gradient(40rem 26rem at 100% 0%, var(--wash-c), transparent 70%),
+    var(--bg);
+  background-attachment: fixed;
+}
+
 /* Nothing moves with reduced motion: the bits stay where they are, and
    what only makes sense moving is left out. */
 @media (prefers-reduced-motion: reduce) {
   :root[data-occasion] .occ i { animation: none !important; }
+  :root[data-occasion] .occ::before { animation: none !important; }
   :root[data-occasion] .occ-fly { display: none !important; }
 }
 

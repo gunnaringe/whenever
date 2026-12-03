@@ -1,7 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 90">
-  <!-- A friendly ghost: a bottom corner. -->
-  <path d="M10 86V40a30 30 0 0 1 60 0v46l-8-8-8 8-8-8-6 8-6-8-8 8-8-8Z" fill="#f4f1fb" stroke="#cfc6e2" stroke-width="1.6"/>
-  <ellipse cx="30" cy="40" rx="4" ry="5.5" fill="#2a1f33"/><ellipse cx="50" cy="40" rx="4" ry="5.5" fill="#2a1f33"/>
-  <ellipse cx="40" cy="54" rx="5" ry="4" fill="#2a1f33"/>
-  <circle cx="22" cy="50" r="3.4" fill="#f6b7cf" opacity=".6"/><circle cx="58" cy="50" r="3.4" fill="#f6b7cf" opacity=".6"/>
-</svg>

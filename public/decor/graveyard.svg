@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 96" preserveAspectRatio="none">
+  <!-- Hills, gravestones, a fence and a bare tree for Halloween; repeats across. -->
+  <g fill="#0a0612">
+    <path d="M0 70Q60 52 130 64T260 60T380 66T480 70V96H0Z"/>
+    <path d="M40 66v-14a8 8 0 0 1 16 0v14Z"/><path d="M78 64v-20h4v-6h4v6h4v20Z"/><path d="M104 64v-10a6 6 0 0 1 12 0v10Z"/>
+    <path d="M300 64v-16a9 9 0 0 1 18 0v16Z"/><path d="M336 66v-10h-5v-4h5v-5h4v5h5v4h-5v10Z"/><path d="M420 67v-12a7 7 0 0 1 14 0v12Z"/>
+    <g><path d="M150 63h80v2h-80Z"/><path d="M150 59h80v1.6h-80Z"/>
+    <path d="M152 66v-16l2-4 2 4v16ZM164 66v-16l2-4 2 4v16ZM176 66v-16l2-4 2 4v16ZM188 66v-16l2-4 2 4v16ZM200 66v-16l2-4 2 4v16ZM212 66v-16l2-4 2 4v16ZM224 66v-16l2-4 2 4v16Z"/></g>
+    <path d="M262 62c2-14 1-26-3-36 4 4 6 9 6 14 3-8 8-13 15-16-6 5-10 11-11 18 4-3 9-4 14-3-6 1-10 4-12 9-1 5-1 9 0 14Z"/>
+  </g>
+</svg>

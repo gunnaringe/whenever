@@ -470,8 +470,7 @@ transforming (enums, namespaces, parameter properties) is off
   never restarts an animation: falling bits (a tile moved down by one tile),
   the ground, two corner pictures, three things that fly; plus a strip under
   the header (`.bar::after`) and a hat on the logo (`.brand::before`). Each
-  occasion only sets `--occ-*` variables and its accent, in a light and a
-  dark block. Rules: nothing takes the pointer (the calendars use
+  occasion sets `--occ-*` variables and its palette. Rules: nothing takes the pointer (the calendars use
   `elementFromPoint`), only transform and opacity move, reduced motion stops
   everything, and `--yes`, `--maybe`, `--pick`, the heat and `--danger`
   never change, so accents avoid their hues (orange, gold, green and blue
@@ -480,7 +479,17 @@ transforming (enums, namespaces, parameter properties) is off
   cards, cream text, metallic gold (`--gold-metal`) on the main buttons and
   on the brand, `h1` and `h2` in Dancing Script (SIL OFL,
   `fonts/OFL-DancingScript.txt`), and the dark theme's yes, maybe, pick and
-  heat. Its lights, glows and snowbank are world-clock's.
+  heat. Its lights, glows and snowbank are world-clock's. New Year and
+  Halloween are night on every device too (the shared "Night" block holds
+  the dark status colours and the glass cards): New Year a city at midnight,
+  gold headings and buttons, fireworks as two rings of sparks per `.occ-fly`
+  (`::before`, `::after`, `fw-*.svg`) that burst, droop and twinkle on long,
+  different cycles; Halloween a moon (CSS gradients), a graveyard with fog
+  drifting over it (`.occ-far` repurposed), flapping bats (wings on the
+  pseudo-elements), a spider, flickering pumpkin light (`.occ::before`) and
+  a floating ghost. Easter and birthday follow light and dark, with soft
+  colour washes (`--wash-*`). A redrawn SVG gets a new file name: the CSS is
+  hashed, the pictures are not, so a cached page never mixes old and new.
 - **i18n:** nb is the source (its object defines `Key`); en is next to it
   in `i18n.ts`, and nn, sv, da and is are in `src/app/lang/`, each typed
   `Record<Key, Text>`, so a missing or extra key doesn't compile. All are
