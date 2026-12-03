@@ -475,9 +475,12 @@ transforming (enums, namespaces, parameter properties) is off
   `elementFromPoint`), only transform and opacity move, reduced motion stops
   everything, and `--yes`, `--maybe`, `--pick`, the heat and `--danger`
   never change, so accents avoid their hues (orange, gold, green and blue
-  stay in the drawings). Christmas uses Mountains of Christmas (Apache-2.0,
-  `fonts/LICENSE-MountainsOfChristmas.txt`, from world-clock) for the brand
-  and `h1`.
+  stay in the drawings). Christmas is the clock's (clock.apphub.casa) warm
+  dark look on every device: bokeh lights behind blurred, see-through
+  cards, cream text, metallic gold (`--gold-metal`) on the main buttons and
+  on the brand, `h1` and `h2` in Dancing Script (SIL OFL,
+  `fonts/OFL-DancingScript.txt`), and the dark theme's yes, maybe, pick and
+  heat. Its lights, glows and snowbank are world-clock's.
 - **i18n:** nb is the source (its object defines `Key`); en is next to it
   in `i18n.ts`, and nn, sv, da and is are in `src/app/lang/`, each typed
   `Record<Key, Text>`, so a missing or extra key doesn't compile. All are
