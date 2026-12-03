@@ -22,6 +22,7 @@ import { type Tab, type AnswerDraft, app, current, draft, answer, unsaved, leave
 import { go, openSub, closeSub } from './route.ts';
 import { pickEvent, menuOpen } from './shell.ts';
 import { render } from './render.ts';
+import { startDecor } from './decor.ts';
 import { find, renderFind, askCode, useLink } from './home.ts';
 import { type Preset, moreHours, addEmail, removeEmail, selectDates, changed, refreshDays, scopeDays, groupDays, type Period, periodDays, refreshTimes, applyPreset, repeatWeek, selectGroup, commit, travel } from './form.ts';
 import { bestHtml, updateDetail, addNames, editDetails, copyReminder } from './overview.ts';
@@ -306,3 +307,4 @@ function detectLang(): Lang {
 
 setLang(store.getLang() ?? detectLang());
 render();
+startDecor();

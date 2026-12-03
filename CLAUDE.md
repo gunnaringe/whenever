@@ -40,7 +40,9 @@ transforming (enums, namespaces, parameter properties) is off
   - `calendar.ts`: month grids (`calendarHtml`) and drag/tap painting
     (`bindPaint`). `timegrid.ts`: the drag-to-paint time grid (`TimeGrid`).
   - `theme.ts`: the colour theme; `theme-head.ts` is its entry for the
-    small classic script in `<head>` (see Themes below).
+    small classic script in `<head>` (see Themes below). `decor.ts`: the
+    occasions' parts that need code (Christmas snow, Halloween leaves,
+    the Easter eggs).
   - `styles.css`: the one stylesheet.
   - `vendor/qrcodegen.js`: Nayuki's MIT QR library, copied from scorepad,
     with types in `qrcodegen.d.ts`. Don't edit by hand.
@@ -479,16 +481,24 @@ transforming (enums, namespaces, parameter properties) is off
   cards, cream text, metallic gold (`--gold-metal`) on the main buttons and
   on the brand, `h1` and `h2` in Dancing Script (SIL OFL,
   `fonts/OFL-DancingScript.txt`), and the dark theme's yes, maybe, pick and
-  heat. Its lights, glows and snowbank are world-clock's. New Year and
+  heat. Its lights, glows, snowbank and the snow lying on the cards are
+  world-clock's, and so is its snow: spinning six-armed crystals on a
+  canvas over the page (`.occ-canvas`, `decor.ts`), run only while Christmas
+  or Halloween shows (a `MutationObserver` on `<html>`) and never with
+  reduced motion. Halloween's leaves fall on the same canvas, behind the
+  cards: each swings like a pendulum as it sinks (fastest through the
+  middle of a swing), tilts into it, and may tumble, showing its paler back. New Year and
   Halloween are night on every device too (the shared "Night" block holds
   the dark status colours and the glass cards): New Year a city at midnight,
   gold headings and buttons, fireworks as two rings of sparks per `.occ-fly`
-  (`::before`, `::after`, `fw-*.svg`) that burst, droop and twinkle on long,
+  (`::before`, `::after`, `fw-*.svg`) that bloom and fade smoothly on long,
   different cycles; Halloween a moon (CSS gradients), a graveyard with fog
-  drifting over it (`.occ-far` repurposed), flapping bats (wings on the
-  pseudo-elements), a spider, flickering pumpkin light (`.occ::before`) and
+  drifting over it (`.occ-far` repurposed), bats, a spider, flickering pumpkin light (`.occ::before`) and
   a floating ghost. Easter and birthday follow light and dark, with soft
-  colour washes (`--wash-*`). A redrawn SVG gets a new file name: the CSS is
+  colour washes (`--wash-*`). Easter's surprise: a click on the eggs (on the
+  page's background; `decor.ts` checks the point, since decorations never
+  take the pointer) puts `.hop` on `.occ` for five seconds, and a bunny
+  hops across. A redrawn SVG gets a new file name: the CSS is
   hashed, the pictures are not, so a cached page never mixes old and new.
 - **i18n:** nb is the source (its object defines `Key`); en is next to it
   in `i18n.ts`, and nn, sv, da and is are in `src/app/lang/`, each typed
