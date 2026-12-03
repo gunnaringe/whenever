@@ -25,8 +25,8 @@ const common = {
   sourcemap: 'linked',
   outdir: OUT,
   entryNames: '[name]-[hash]',
-  // Fonts and icons are plain files in public/, referenced by absolute URL.
-  external: ['/fonts/*', '/icons/*'],
+  // Fonts, icons and decorations are plain files in public/, referenced by absolute URL.
+  external: ['/fonts/*', '/icons/*', '/decor/*'],
   metafile: true,
   logLevel: 'warning',
 };

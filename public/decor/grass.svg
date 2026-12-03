@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 24" preserveAspectRatio="none">
+  <!-- Spring grass along the bottom of the screen; repeats across. -->
+  <path d="M0 24V14l6-10 4 10 6-12 4 12 7-9 3 9 6-13 4 13 6-8 4 8 7-11 3 11 6-9 4 9 6-12 4 12 7-8 3 8 6-10 4 10 6-12 4 12 7-9 3 9 6-11 4 11 6-8 4 8 7-12 3 12 6-9 4 9 6-10 4 10 V24Z" fill="#7cc576"/>
+  <path d="M0 24V18c30-4 60 0 100-2s70 2 100 0v8Z" fill="#5fae5a"/>
+</svg>

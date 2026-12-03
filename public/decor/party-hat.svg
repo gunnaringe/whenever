@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 32">
+  <!-- A striped party hat on the logo for birthdays. -->
+  <path d="M8 28 22 2l12 24Z" fill="#ef5da8"/>
+  <path d="M12 21l15-5M15 14l10-4M10 26l21-4" stroke="#fff" stroke-width="2.2"/>
+  <circle cx="22" cy="3" r="3.4" fill="#f5c542"/>
+</svg>

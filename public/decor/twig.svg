@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 24">
+  <!-- A birch twig with coloured feathers (påskeris) under the header; repeats. -->
+  <path d="M0 6Q40 10 80 6T160 6" fill="none" stroke="#7a5a3a" stroke-width="1.6"/>
+  <path d="M20 7q-4 8 2 15q4-7-2-15Z" fill="#f7d34a"/><path d="M60 7q-5 8 1 15q5-7-1-15Z" fill="#f3a6c4"/>
+  <path d="M100 7q-4 8 2 15q4-7-2-15Z" fill="#9fd3f0"/><path d="M140 7q-5 8 1 15q5-7-1-15Z" fill="#b8e08f"/>
+  <circle cx="40" cy="7.6" r="1.6" fill="#a7c97a"/><circle cx="120" cy="7.2" r="1.6" fill="#a7c97a"/>
+</svg>

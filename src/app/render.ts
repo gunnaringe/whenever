@@ -14,6 +14,7 @@ import { renderForm } from './form.ts';
 import { renderOverview } from './overview.ts';
 import { renderAnswer } from './answer.ts';
 import { onLive } from './sync.ts';
+import { showOccasion } from './theme.ts';
 
 export async function render(): Promise<void> {
   const n = ++app.renders;
@@ -45,7 +46,10 @@ export async function render(): Promise<void> {
   app.refreshResGrid = null;
   app.stale = false;
 
-  if (r.page !== 'event') live.follow(null);
+  if (r.page !== 'event') {
+    live.follow(null);
+    showOccasion();
+  }
   if (r.page === 'home') return renderHome();
   if (r.page === 'new') return renderForm(null);
   if (r.page === 'find') return renderFind();
@@ -61,11 +65,13 @@ export async function render(): Promise<void> {
     } catch (e) {
       if (n !== app.renders) return;
       live.follow(null);
+      showOccasion();
       return renderLoadError(e);
     }
   }
   live.follow(r.id, r.token, onLive);
   const v = current();
+  showOccasion(v.event.occasion);
   if (s.kind === 'edit') {
     if (v.role !== 'admin') return closeSub();
     return renderForm(v);

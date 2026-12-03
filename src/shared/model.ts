@@ -56,6 +56,9 @@ interface EventBase {
   // Which public holidays the form marks (see holidays). Events stored
   // before this existed have none: read it with holidayCal().
   holidays?: HolidayCalendar;
+  // The event page's decorations, picked by the organiser (see Occasions).
+  // Left out when there are none.
+  occasion?: Occasion;
 }
 export interface DatesEvent extends EventBase {
   mode: 'dates';
@@ -272,6 +275,15 @@ export function monthsBetween(start: string, end: string): [number, number][] {
   }
   return out;
 }
+
+// --- Occasions --------------------------------------------------------------------
+// Decorations the organiser can give an event («Tema» in the form): everyone
+// who opens it sees them on top of their own light or dark theme (not with
+// hacker, and not if they turned them off). Only the look changes.
+
+export const OCCASIONS = ['christmas', 'newyear', 'easter', 'halloween', 'birthday'] as const;
+export type Occasion = (typeof OCCASIONS)[number];
+export const isOccasion = (x: unknown): x is Occasion => OCCASIONS.includes(x as Occasion);
 
 // --- Public holidays --------------------------------------------------------------
 // The official public holidays of Norway, Sweden or Denmark, plus Christmas
@@ -529,6 +541,7 @@ export function sanitizeEvent(input: unknown, latest?: string): { ok: true; even
     end,
     settings,
     options: [] as string[],
+    ...(isOccasion(o.occasion) ? { occasion: o.occasion } : {}),
   };
 
   let ev: PollEvent;

@@ -35,6 +35,10 @@ and everyone marks when they can. At
 - **Your events:** the events you made or answered on this device are on
   the home page and in a menu in the header, to switch between them.
 - **Themes:** automatic (follows the device), light, dark and hacker.
+- **Decorations for the occasion:** the organiser can give a poll a theme
+  (Christmas, New Year, Easter, Halloween or birthday): snow, lights,
+  fireworks, eggs, bats or balloons on the poll page for everyone who opens
+  it. Anyone can turn them off on their own device from the theme menu.
 - **Languages:** Norwegian (bokmål and nynorsk), Swedish, Danish, Icelandic
   and English, from the language menu in the header.
 - Everything is deleted 30 days after the event's last date.

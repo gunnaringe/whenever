@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <!-- A firework, scaled up and faded out by the CSS. -->
+  <path d="M62.0 50.0L90.0 50.0M61.1 54.6L87.0 65.3M58.5 58.5L78.3 78.3M54.6 61.1L65.3 87.0M50.0 62.0L50.0 90.0M45.4 61.1L34.7 87.0M41.5 58.5L21.7 78.3M38.9 54.6L13.0 65.3M38.0 50.0L10.0 50.0M38.9 45.4L13.0 34.7M41.5 41.5L21.7 21.7M45.4 38.9L34.7 13.0M50.0 38.0L50.0 10.0M54.6 38.9L65.3 13.0M58.5 41.5L78.3 21.7M61.1 45.4L87.0 34.7" stroke="#e0457b" stroke-width="2.4" stroke-linecap="round" fill="none"/>
+  <g fill="#ffd1e1"><circle cx="96.0" cy="50.0" r="2.4"/><circle cx="92.5" cy="67.6" r="2.4"/><circle cx="82.5" cy="82.5" r="2.4"/><circle cx="67.6" cy="92.5" r="2.4"/><circle cx="50.0" cy="96.0" r="2.4"/><circle cx="32.4" cy="92.5" r="2.4"/><circle cx="17.5" cy="82.5" r="2.4"/><circle cx="7.5" cy="67.6" r="2.4"/><circle cx="4.0" cy="50.0" r="2.4"/><circle cx="7.5" cy="32.4" r="2.4"/><circle cx="17.5" cy="17.5" r="2.4"/><circle cx="32.4" cy="7.5" r="2.4"/><circle cx="50.0" cy="4.0" r="2.4"/><circle cx="67.6" cy="7.5" r="2.4"/><circle cx="82.5" cy="17.5" r="2.4"/><circle cx="92.5" cy="32.4" r="2.4"/></g>
+</svg>

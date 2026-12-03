@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 26">
+  <!-- Party bunting under the header; repeats. -->
+  <path d="M0 2Q60 10 120 2" fill="none" stroke="#9a9aa6" stroke-width="1.2"/>
+  <path d="M4 3.2l14 1.6-6 15Z" fill="#ef5da8"/><path d="M34 5.4l14 .8-7 15Z" fill="#4cb3f0"/>
+  <path d="M64 6.2l14-.4-6 15Z" fill="#f5c542"/><path d="M94 5l14-1.6-6 15Z" fill="#3fc48a"/>
+</svg>

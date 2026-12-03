@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 120">
+  <!-- Two glasses of bubbly, clinking: a bottom corner. -->
+  <g transform="rotate(-12 34 70)">
+    <path d="M22 20h24l-3 34a9 9 0 0 1-18 0Z" fill="#fbe7a1" stroke="#c9a23a" stroke-width="2"/>
+    <path d="M24 32h20l-2 22a8 8 0 0 1-16 0Z" fill="#f2c94c"/>
+    <path d="M34 63v40M22 106h24" stroke="#c9a23a" stroke-width="3" stroke-linecap="round"/>
+  </g>
+  <g transform="rotate(12 66 70)">
+    <path d="M54 20h24l-3 34a9 9 0 0 1-18 0Z" fill="#fbe7a1" stroke="#c9a23a" stroke-width="2"/>
+    <path d="M56 32h20l-2 22a8 8 0 0 1-16 0Z" fill="#f2c94c"/>
+    <path d="M66 63v40M54 106h24" stroke="#c9a23a" stroke-width="3" stroke-linecap="round"/>
+  </g>
+  <g fill="#fff8dc"><circle cx="36" cy="44" r="1.6"/><circle cx="64" cy="46" r="1.4"/><circle cx="62" cy="38" r="1.2"/></g>
+  <path d="M50 6l1.5 5 5 1.5-5 1.5-1.5 5-1.5-5-5-1.5 5-1.5Z" fill="#e8c35a"/>
+</svg>

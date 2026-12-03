@@ -49,7 +49,7 @@ import { SMTP_HOST, SMTP_PORT, MAILABLE_RE, isMailLang, codeMail, linkHost, send
 import type { Mail } from './mail.ts';
 import { pageMeta, pageText } from './preview.ts';
 import type { EventPreview, PageMeta, PageText } from './preview.ts';
-import { sanitizeEvent, latestEnd, cleanEmail, cleanEmails } from '../shared/model.ts';
+import { sanitizeEvent, latestEnd, cleanEmail, cleanEmails, isOccasion } from '../shared/model.ts';
 import { HSTS, plainHttp, readCapped } from './guard.ts';
 
 export { Poll, Lookup };
@@ -265,7 +265,9 @@ async function route(req: Request, env: Env & Vars, ctx: ExecutionContext): Prom
     if (method === 'GET') return send(await poll.get(cred));
     if (method === 'PUT') {
       const body = await readJson(req);
-      return send(await poll.update(cred, event(body), adminEmails(body, false), field(field(body, 'event'), 'settings') ?? {}));
+      const sent = field(body, 'event');
+      // An app or API client from before occasions leaves it out: keep it.
+      return send(await poll.update(cred, event(body), adminEmails(body, false), field(sent, 'settings') ?? {}, field(sent, 'occasion') === undefined));
     }
     if (method === 'DELETE') return send(await poll.destroy(cred));
     throw new HttpError(405, 'method');
@@ -342,16 +344,23 @@ async function page(req: Request, env: Env): Promise<Response> {
   // https always: Signal drops an http image, and a plain-http request
   // shouldn't make one.
   const origin = `https://${url.host}`;
-  return withMeta(res, pageMeta(url.host, origin, ev), pageText(url.host, origin, id, ev));
+  return withMeta(res, pageMeta(url.host, origin, ev), pageText(url.host, origin, id, ev), isOccasion(ev?.occasion) ? ev.occasion : '');
 }
 
 // HTMLRewriter escapes the text it writes, but in an attribute only `"`, so
 // `&` is escaped here (else a name with "&amp;" would show as "&"). The
 // page's text is HTML that pageText() escaped. User text can't add markup
 // either way; the smoke test reads it all back with an HTML parser.
-function withMeta(res: Response, meta: PageMeta, text: PageText): Response {
+// `occasion` goes on <html> as data-occasion, so an event's decorations are
+// there on first paint (the app sets it again from the view).
+function withMeta(res: Response, meta: PageMeta, text: PageText, occasion = ''): Response {
   let rw = new HTMLRewriter()
-    .on('html', { element: (el) => void el.setAttribute('lang', meta.lang) })
+    .on('html', {
+      element: (el) => {
+        el.setAttribute('lang', meta.lang);
+        if (occasion) el.setAttribute('data-occasion', occasion);
+      },
+    })
     .on('title', { element: (el) => void el.setInnerContent(meta.title) })
     .on('#for-agents', { element: (el) => void el.setInnerContent(text.agents, { html: true }) })
     .on('noscript', { element: (el) => void el.setInnerContent(text.noscript, { html: true }) });

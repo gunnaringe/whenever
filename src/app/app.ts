@@ -26,7 +26,7 @@ import { find, renderFind, askCode, useLink } from './home.ts';
 import { type Preset, moreHours, addEmail, removeEmail, selectDates, changed, refreshDays, scopeDays, groupDays, type Period, periodDays, refreshTimes, applyPreset, repeatWeek, selectGroup, commit, travel } from './form.ts';
 import { bestHtml, updateDetail, addNames, editDetails, copyReminder } from './overview.ts';
 import { lockClaims, fitClaims, setClaim, pickerToolbar, setAns, updatePickSum, saveAnswer } from './answer.ts';
-import { deleteEntry, personLink, decide, downloadIcs, toggleClosed, adminMore, leave, meMore, pickTheme, setTheme, switchLang } from './actions.ts';
+import { deleteEntry, personLink, decide, downloadIcs, toggleClosed, adminMore, leave, meMore, pickTheme, setTheme, toggleDecor, switchLang } from './actions.ts';
 
 // data-act="<name>" -> what a click on it does.
 // The event just taken off the home page's list, until Undo or the next one.
@@ -66,6 +66,8 @@ const actions: Record<string, (b: HTMLElement) => unknown> = {
     $opt('#theme-menu')?.hidePopover();
     setTheme(data(b, 'theme'));
   },
+  // Stays open, so the change shows behind it.
+  'decor-toggle': () => toggleDecor(),
   reload: async () => {
     if (await leaveOk()) location.reload();
   },

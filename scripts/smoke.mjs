@@ -597,6 +597,10 @@ check((await holDays()) === '', 'Ingen: no dots');
 check((await hc.locator('[data-g="holidays"]').count()) === 0, 'Ingen: no holiday button');
 check((await picked(hc)) === expectHol('se').split(',').length, 'changing the calendar leaves the picked days alone');
 await holSel.selectOption('se');
+// In December the year shown holds two Christmases, more than the one year
+// an event may span: leave out the days after the first year.
+const onDays = await hc.locator('#f-cal .cal-day.pick.on').evaluateAll((els) => els.map((e) => e.dataset.d));
+for (const d of onDays) if (Date.parse(d) - Date.parse(onDays[0]) > 365 * DAY) await day(hc, d).click();
 await hc.fill('form [name=name]', 'Midtsommer');
 await hc.click('button[type=submit]');
 await hc.waitForSelector('.role');
@@ -2051,7 +2055,7 @@ await old.goto(`${BASE}/`);
 await old.waitForSelector('.lang-btn');
 check((await old.locator('.dropdown').count()) === 0, 'without popovers there is no dropdown in the page');
 await old.locator('.theme-btn').click();
-check((await old.locator('#dlg[open] .menu-item').count()) === 4, 'the theme button opens the dialog menu instead');
+check((await old.locator('#dlg[open] .menu-item').count()) === 5, 'the theme button opens the dialog menu instead (four themes and the decorations switch)');
 await old.locator('#dlg button[value="dark"]').click();
 await old.waitForFunction(() => document.documentElement.dataset.theme === 'dark', null, { timeout: 3000 }).catch(() => {});
 check((await old.evaluate(() => document.documentElement.dataset.theme)) === 'dark', 'and picking a theme there works');
@@ -2117,6 +2121,80 @@ check((await themeNow()) === 'light #f3f6f5', 'auto on a light device');
 await th.emulateMedia({ colorScheme: 'dark' });
 await th.waitForFunction(() => document.documentElement.dataset.theme === 'dark');
 check(true, 'auto follows the device switching to dark');
+
+// --- T2) Occasions: the organiser's «Tema», decorations for everyone on the event -------------
+{
+  const oc = await page({ mobile: false });
+  const occ = () => oc.evaluate(() => [document.documentElement.dataset.occasion ?? '', document.documentElement.dataset.decor].join(' '));
+  const layer = () => oc.evaluate(() => getComputedStyle(document.querySelector('.occ')).display);
+  await oc.goto(`${BASE}/new`);
+  check((await occ()) === ' on' && (await layer()) === 'none', 'a new event has no decorations');
+  await oc.fill('form [name=name]', 'Julebord med pynt');
+  await oc.click('[name=occasion][value=christmas] >> xpath=..');
+  check((await occ()) === 'christmas on' && (await layer()) === 'block', 'picking Jul shows it at once in the form');
+  // The layers take no clicks: a drag still picks days (elementFromPoint).
+  await mouseRange(oc, D(0), D(3));
+  check((await picked(oc)) === 4, 'dragging over the calendar with decorations picks the days');
+  await oc.locator('.page').screenshot({ path: `${SHOTS}/24-occasion-form.png` });
+  await oc.click('button[type=submit]');
+  await oc.waitForURL(LINK_RE);
+  const url = oc.url();
+  const id = new URL(url).pathname.split('/')[2];
+  const token = tokenOf(url);
+  check((await occ()) === 'christmas on', 'the event page has the decorations');
+  const html = await (await fetch(`${BASE}/e/${id}`)).text();
+  check(/<html[^>]* data-occasion="christmas"/.test(html), 'the Worker puts data-occasion on <html> for the first paint');
+  await shot(oc, '25-occasion-christmas', false);
+  // Visitors see them too.
+  const vis = await page();
+  await vis.goto(`${BASE}/e/${id}`);
+  await vis.waitForSelector('.bar');
+  check((await vis.evaluate(() => document.documentElement.dataset.occasion)) === 'christmas', 'a visitor sees the decorations');
+  // Turned off on this device: from the theme menu, before paint after a reload.
+  await vis.click('.theme-btn');
+  await vis.click('#theme-menu [data-act="decor-toggle"]');
+  check((await vis.evaluate(() => document.documentElement.dataset.decor)) === 'off', 'the theme menu turns decorations off');
+  check(await vis.locator('#theme-menu').isVisible(), 'and stays open to show it');
+  check((await vis.locator('#theme-menu [data-act="decor-toggle"]').getAttribute('aria-checked')) === 'false', 'the switch shows it is off');
+  await vis.goto(`${BASE}/e/${id}`);
+  check((await vis.evaluate(() => [document.documentElement.dataset.decor, getComputedStyle(document.querySelector('.occ')).display].join(' '))) === 'off none', 'off survives a reload, before the app runs');
+  await vis.click('.theme-btn');
+  await vis.click('#theme-menu [data-act="decor-toggle"]');
+  check((await vis.evaluate(() => document.documentElement.dataset.decor)) === 'on', 'and turns them on again');
+  await vis.keyboard.press('Escape');
+  await vis.click('.theme-btn');
+  await vis.click('#theme-menu [data-theme="hacker"]');
+  check((await vis.evaluate(() => document.documentElement.dataset.decor)) === 'off', 'hacker has no decorations');
+  await vis.close();
+  // Editing: a preview while picking; saving none takes them away.
+  await oc.goto(`${url}&edit`);
+  await oc.waitForSelector('[name=occasion]');
+  check(await oc.locator('[name=occasion][value=christmas]').isChecked(), 'the form shows the event\'s theme');
+  await oc.click('[name=occasion][value=birthday] >> xpath=..');
+  check((await occ()) === 'birthday on', 'another theme shows as a preview');
+  await oc.click('[name=occasion][value=none] >> xpath=..');
+  await oc.click('button[type=submit]');
+  await oc.waitForSelector('.notice, .head-card, h1');
+  await oc.waitForFunction(() => !location.hash.includes('edit'));
+  check((await occ()) === ' on', 'saving no theme takes the decorations away');
+  // The API: one left out keeps it (clients from before), "none" clears it.
+  const put = async (ev) => (await fetch(`${BASE}/api/events/${id}`, { method: 'PUT', headers: { 'content-type': 'application/json', authorization: `Bearer ${token}` }, body: JSON.stringify({ event: ev }) })).json();
+  const get = async () => (await (await fetch(`${BASE}/api/events/${id}`, { headers: { authorization: `Bearer ${token}` } })).json()).view.event;
+  let ev = await get();
+  check((await put({ ...ev, occasion: 'easter' })).view.event.occasion === 'easter', 'PUT sets the theme');
+  ev = await get();
+  delete ev.occasion;
+  check((await put(ev)).view.event.occasion === 'easter', 'a PUT without it keeps it');
+  check((await put({ ...ev, occasion: 'none' })).view.event.occasion === undefined, '"none" clears it');
+  check((await put({ ...ev, occasion: 'easter' })).view.event.occasion === 'easter', 'set again');
+  // Leaving for the home page in the app takes them away.
+  await oc.goto(`${url}`);
+  await oc.waitForFunction(() => document.documentElement.dataset.occasion === 'easter');
+  await oc.click('.brand');
+  await oc.waitForURL(`${BASE}/`);
+  check((await occ()) === ' on', 'the home page has no decorations');
+  await oc.close();
+}
 
 // --- P) Link previews: the tags Messenger, Signal and the like read ----------------------------
 // They fetch the HTML without running the app; the Worker fills the tags in.
